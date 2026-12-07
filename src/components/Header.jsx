@@ -6,7 +6,7 @@ import {
   faPhoneVolume,
   faArrowRight,
 } from "@fortawesome/free-solid-svg-icons";
-import logo from "../assets/logo.png";
+import logo from "../assets/logo.webp";
 import { business, navLinks } from "../lib/business";
 
 export default function Header({ average }) {
@@ -21,6 +21,8 @@ export default function Header({ average }) {
             <img
               src={logo}
               alt="AP Plumbing logo"
+              width="138"
+              height="96"
               className="h-11 w-auto rounded-lg sm:h-12 bg-white p-1 transition-transform group-hover:scale-105"
             />
             <div className="hidden flex-col sm:flex">

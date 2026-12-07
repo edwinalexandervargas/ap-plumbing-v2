@@ -1,6 +1,6 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPhoneFlip, faArrowRight } from "@fortawesome/free-solid-svg-icons";
-import angel from "../assets/angel.jpg";
+import angel from "../assets/angel.webp";
 import Stars from "./Stars";
 import { business } from "../lib/business";
 
@@ -87,6 +87,9 @@ export default function Hero({ average, count }) {
                 <img
                   src={angel}
                   alt={`${business.owner}, owner of AP Plumbing`}
+                  width="560"
+                  height="750"
+                  fetchPriority="high"
                   className="h-full w-full object-cover object-top transition-transform duration-500 hover:scale-105"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-night/95 via-night/60 to-transparent p-5 text-white">
