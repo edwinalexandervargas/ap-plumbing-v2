@@ -2,7 +2,7 @@ import { useState } from "react";
 import { faInstagram } from "@fortawesome/free-brands-svg-icons";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPhone } from "@fortawesome/free-solid-svg-icons";
-import logo from "../assets/logo.png";
+import logo from "../assets/logo.webp";
 import AdminModal from "./AdminModal";
 import { business } from "../lib/business";
 
@@ -19,6 +19,9 @@ export default function Footer({ auth }) {
                 <img
                   src={logo}
                   alt="AP Plumbing"
+                  width="138"
+                  height="96"
+                  loading="lazy"
                   className="h-12 w-auto rounded-lg bg-white p-1"
                 />
                 <span className="font-display text-2xl font-extrabold tracking-tight text-white">

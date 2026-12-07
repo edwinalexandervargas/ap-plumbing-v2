@@ -4,7 +4,7 @@ import {
   faArrowDown,
   faPhone,
 } from "@fortawesome/free-solid-svg-icons";
-import angel from "../assets/angel.jpg";
+import angel from "../assets/angel.webp";
 import { business, aboutParagraphs } from "../lib/business";
 
 export default function About() {
@@ -20,6 +20,10 @@ export default function About() {
               <img
                 src={angel}
                 alt={`${business.owner} on the job`}
+                width="560"
+                height="750"
+                loading="lazy"
+                decoding="async"
                 className="h-[420px] w-full object-cover object-top"
               />
               <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-night/95 via-transparent to-transparent p-6 text-white">
