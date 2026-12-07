@@ -7,7 +7,7 @@
   --color-brand-300: #7dd3fc;
   --color-brand-400: #38bdf8;
   --color-brand-500: #149fe0;
-  --color-brand-600: #0284c7;
+  --color-brand-600: #0277b3; /* white text on it passes 4.5:1 contrast */
   --color-brand-700: #03658d;
   --color-brand-800: #082f49;
   --color-brand-900: #031926;
@@ -22,8 +22,8 @@
   --color-card: #151c23; /* cards */
   --color-raised: #1b2530; /* chips inside cards */
 
-  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
 html {

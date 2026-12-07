@@ -2,6 +2,9 @@ import { StrictMode } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import { config } from '@fortawesome/fontawesome-svg-core'
 import '@fortawesome/fontawesome-svg-core/styles.css'
+// Fonts ship with the site instead of loading from Google, so text isn't held up by an extra request
+import '@fontsource-variable/plus-jakarta-sans'
+import '@fontsource-variable/outfit'
 import './index.css'
 import App from './App.jsx'
 

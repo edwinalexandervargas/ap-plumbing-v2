@@ -72,21 +72,21 @@ export default function Footer({ auth }) {
           </div>
         </div>
 
-        <div className="flex flex-col items-center justify-between gap-3 border-t border-white/[0.08] pt-6 text-xs text-slate-500 sm:flex-row sm:gap-4 sm:pt-7 lg:pt-8">
+        <div className="flex flex-col items-center justify-between gap-3 border-t border-white/[0.08] pt-6 text-xs text-slate-400 sm:flex-row sm:gap-4 sm:pt-7 lg:pt-8">
           <p>© {new Date().getFullYear()} AP Plumbing. All Rights Reserved.</p>
           <div className="flex items-center gap-6">
             {/* subtle admin link, same as the old site */}
             {auth.isAdmin ? (
               <button
                 onClick={auth.logout}
-                className="opacity-50 transition-opacity hover:opacity-100"
+                className="transition-colors hover:text-white"
               >
                 Logout
               </button>
             ) : (
               <button
                 onClick={() => setShowLogin(true)}
-                className="opacity-50 transition-opacity hover:opacity-100"
+                className="transition-colors hover:text-white"
               >
                 Admin
               </button>

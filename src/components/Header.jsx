@@ -68,7 +68,7 @@ export default function Header({ average }) {
             </a>
             <a
               href="#contact"
-              className="hidden items-center gap-2 rounded-xl border border-accent-400/30 bg-accent-500 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-accent-500/30 transition-all hover:bg-accent-600 active:scale-95 xl:inline-flex xl:px-3.5 xl:py-2.5"
+              className="hidden items-center gap-2 rounded-xl border border-accent-400/30 bg-accent-500 px-4 py-2.5 text-sm font-bold text-ink shadow-lg shadow-accent-500/30 transition-all hover:bg-accent-600 active:scale-95 xl:inline-flex xl:px-3.5 xl:py-2.5"
             >
               Free Quote{" "}
               <FontAwesomeIcon icon={faArrowRight} className="text-xs" />
@@ -121,7 +121,7 @@ export default function Header({ average }) {
             <a
               href="#contact"
               onClick={close}
-              className="flex-1 rounded-xl bg-accent-500 py-2.5 text-center text-sm font-bold text-white"
+              className="flex-1 rounded-xl bg-accent-500 py-2.5 text-center text-sm font-bold text-ink"
             >
               Get Quote
             </a>

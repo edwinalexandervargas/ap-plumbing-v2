@@ -286,7 +286,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={status === "loading"}
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-accent-400/40 bg-accent-500 py-3.5 text-base font-extrabold text-white shadow-xl shadow-accent-500/30 transition-all hover:bg-accent-600 disabled:opacity-60"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-accent-400/40 bg-accent-500 py-3.5 text-base font-extrabold text-ink shadow-xl shadow-accent-500/30 transition-all hover:bg-accent-600 disabled:opacity-60"
                 >
                   {status === "loading" ? (
                     "Sending…"

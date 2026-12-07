@@ -5,6 +5,7 @@ import {
   faPhone,
 } from "@fortawesome/free-solid-svg-icons";
 import angel from "../assets/angel.webp";
+import angel400 from "../assets/angel-400.webp";
 import { business, aboutParagraphs } from "../lib/business";
 
 export default function About() {
@@ -19,6 +20,8 @@ export default function About() {
             <div className="relative mx-auto max-w-md overflow-hidden rounded-3xl border border-white/10 bg-card shadow-2xl">
               <img
                 src={angel}
+                srcSet={`${angel400} 400w, ${angel} 560w`}
+                sizes="(min-width: 1024px) 480px, 92vw"
                 alt={`${business.owner} on the job`}
                 width="560"
                 height="750"
@@ -30,9 +33,9 @@ export default function About() {
                 <p className="text-xs font-bold tracking-wider text-accent-400 uppercase">
                   Direct Accountability
                 </p>
-                <h3 className="font-display text-2xl font-bold">
+                <p className="font-display text-2xl font-bold">
                   When you call AP Plumbing, you get Angel.
-                </h3>
+                </p>
               </div>
             </div>
           </div>
