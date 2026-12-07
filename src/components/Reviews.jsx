@@ -238,9 +238,9 @@ export default function Reviews({ reviewsApi, googleApi, isAdmin }) {
                 </div>
               )}
               <div>
-                <h4 className="text-lg font-bold text-white">
+                <h3 className="text-lg font-bold text-white">
                   Trusted by local homeowners
-                </h4>
+                </h3>
                 <p className="text-sm text-slate-400">
                   {count + (google.count ?? 0)} customer review
                   {count + (google.count ?? 0) === 1 ? "" : "s"} on Google and
@@ -338,7 +338,7 @@ export default function Reviews({ reviewsApi, googleApi, isAdmin }) {
                 <div>
                   <div className="mb-3 flex items-center justify-between">
                     <Stars rating={r.rating} className="text-sm" />
-                    <span className="text-xs font-medium text-slate-500">
+                    <span className="text-xs font-medium text-slate-400">
                       {r.source === "google"
                         ? r.relativeDate
                         : formatDate(r.date)}
