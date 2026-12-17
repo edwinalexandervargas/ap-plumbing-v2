@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faWrench, faCircleArrowRight, faPhone, faXmark } from "@fortawesome/free-solid-svg-icons";
+import { faWrench, faChevronRight, faPhone, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { business, services } from "../lib/business";
 
 const tones = {
@@ -25,7 +25,7 @@ export default function Services() {
   return (
     <section id="services" className="border-b border-white/[0.08] bg-night py-14 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto mb-14 max-w-3xl space-y-3 text-center">
+        <div className="mx-auto mb-8 max-w-3xl space-y-3 text-center md:mb-14">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-500/30 bg-brand-900/60 px-3 py-1 text-xs font-bold tracking-widest text-brand-400 uppercase">
             <FontAwesomeIcon icon={faWrench} /> What We Do
           </span>
@@ -33,46 +33,49 @@ export default function Services() {
           <p className="text-base text-slate-400 sm:text-lg">Tap any service for details, or call for a quick estimate.</p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {/* Phones: compact one-line rows (tap opens details). md+: full cards. */}
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
           {regular.map((s) => (
             <button
               key={s.title}
               onClick={() => setSelected(s)}
-              className="service-card group flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-card p-7 text-left shadow-lg"
+              className="service-card group flex items-center gap-4 rounded-2xl border border-white/[0.08] bg-card p-4 text-left shadow-lg md:flex-col md:items-stretch md:justify-between md:gap-0 md:p-7"
             >
-              <div>
-                <div className="mb-6"><IconTile service={s} /></div>
-                <h3 className="mb-2 flex items-center justify-between font-display text-xl font-bold text-white transition-colors group-hover:text-brand-400">
-                  {s.title}
-                  <FontAwesomeIcon icon={faCircleArrowRight} className="text-sm text-slate-600 transition-colors group-hover:text-brand-400" />
-                </h3>
-                <p className="mb-4 text-sm leading-relaxed text-slate-400">{s.description}</p>
+              <div className="md:mb-6">
+                <IconTile service={s} size="h-11 w-11 text-lg md:h-14 md:w-14 md:text-2xl" />
               </div>
-              <div className="flex w-full items-center justify-between border-t border-white/[0.06] pt-4 text-xs font-semibold text-brand-400">
-                <span>{s.tag}</span>
-                <span className="underline group-hover:no-underline">Details →</span>
+              <div className="min-w-0 flex-1 md:flex md:flex-col md:justify-between">
+                <div>
+                  <h3 className="font-display text-base font-bold text-white transition-colors group-hover:text-brand-400 md:mb-2 md:text-xl">
+                    {s.title}
+                  </h3>
+                  <p className="text-xs font-semibold text-brand-400 md:hidden">{s.tag}</p>
+                  <p className="mb-4 hidden text-sm leading-relaxed text-slate-400 md:block">{s.description}</p>
+                </div>
+                <div className="hidden w-full items-center justify-between border-t border-white/[0.06] pt-4 text-xs font-semibold text-brand-400 md:flex">
+                  <span>{s.tag}</span>
+                  <span className="underline group-hover:no-underline">Details →</span>
+                </div>
               </div>
+              <FontAwesomeIcon icon={faChevronRight} className="shrink-0 text-sm text-slate-500 md:hidden" />
             </button>
           ))}
 
           {featured && (
             <button
               onClick={() => setSelected(featured)}
-              className="service-card group rounded-2xl border border-white/[0.08] bg-card p-7 text-left shadow-lg md:col-span-2 lg:col-span-3"
+              className="service-card group flex items-center gap-4 rounded-2xl border border-white/[0.08] bg-card p-4 text-left shadow-lg md:col-span-2 md:gap-5 md:p-7 lg:col-span-3"
             >
-              <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-center">
-                <div className="flex items-center gap-5">
-                  <IconTile service={featured} />
-                  <div>
-                    <div className="flex flex-wrap items-center gap-2">
-                      <h3 className="font-display text-xl font-bold text-white transition-colors group-hover:text-brand-400">{featured.title}</h3>
-                      <span className="rounded-full border border-red-500/30 bg-red-500/20 px-2 py-0.5 text-[10px] font-bold text-red-300 uppercase">{featured.tag}</span>
-                    </div>
-                    <p className="mt-1 max-w-2xl text-sm leading-relaxed text-slate-400">{featured.description}</p>
-                  </div>
+              <IconTile service={featured} size="h-11 w-11 text-lg md:h-14 md:w-14 md:text-2xl" />
+              <div className="min-w-0 flex-1">
+                <div className="flex flex-wrap items-center gap-2">
+                  <h3 className="font-display text-base font-bold text-white transition-colors group-hover:text-brand-400 md:text-xl">{featured.title}</h3>
+                  <span className="rounded-full border border-red-500/30 bg-red-500/20 px-2 py-0.5 text-[10px] font-bold text-red-300 uppercase">{featured.tag}</span>
                 </div>
-                <span className="shrink-0 text-xs font-bold text-brand-400 underline group-hover:no-underline">Details →</span>
+                <p className="mt-1 hidden max-w-2xl text-sm leading-relaxed text-slate-400 md:block">{featured.description}</p>
               </div>
+              <FontAwesomeIcon icon={faChevronRight} className="shrink-0 text-sm text-slate-500 md:hidden" />
+              <span className="hidden shrink-0 text-xs font-bold text-brand-400 underline group-hover:no-underline md:inline">Details →</span>
             </button>
           )}
         </div>

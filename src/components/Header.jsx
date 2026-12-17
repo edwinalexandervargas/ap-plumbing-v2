@@ -20,7 +20,7 @@ export default function Header({ average }) {
           <a href="#hero" className="group flex items-center gap-3">
             <img
               src={logo}
-              alt="AP Plumbing logo"
+              alt={`${business.name} logo`}
               width="138"
               height="96"
               className="h-11 w-auto rounded-lg sm:h-12 bg-white p-1 transition-transform group-hover:scale-105"

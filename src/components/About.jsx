@@ -34,7 +34,7 @@ export default function About() {
                   Direct Accountability
                 </p>
                 <p className="font-display text-2xl font-bold">
-                  When you call AP Plumbing, you get Angel.
+                  When you call {business.name}, you get Angel.
                 </p>
               </div>
             </div>

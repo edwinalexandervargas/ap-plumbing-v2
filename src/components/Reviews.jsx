@@ -74,7 +74,19 @@ export default function Reviews({ reviewsApi, googleApi, isAdmin }) {
   const [visibleReviewCount, setVisibleReviewCount] =
     useState(REVIEWS_PER_BATCH);
   const [source, setSource] = useState("all"); // all | google | site
+  const [showForm, setShowForm] = useState(false); // review form stays collapsed until asked for
   const google = googleApi ?? { enabled: false, reviews: [] };
+  const hasGoogleReviews = google.enabled && google.reviews.length > 0;
+
+  const openForm = () => {
+    setShowForm(true);
+    // wait for the form to render, then bring it into view
+    setTimeout(() => {
+      document
+        .getElementById("review-form")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 0);
+  };
 
   // In-house (Firestore) reviews + Google reviews, tagged by source
   const siteItems = filtered.map((r) => ({ ...r, source: "site" }));
@@ -269,8 +281,11 @@ export default function Reviews({ reviewsApi, googleApi, isAdmin }) {
                   />
                 </a>
               )}
-              <a
-                href="#review-form"
+              <button
+                type="button"
+                onClick={openForm}
+                aria-expanded={showForm}
+                aria-controls="review-form"
                 className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-raised px-5 py-3 text-sm font-bold text-slate-200 shadow-md transition-all hover:bg-slate-700/60"
               >
                 <FontAwesomeIcon
@@ -278,12 +293,12 @@ export default function Reviews({ reviewsApi, googleApi, isAdmin }) {
                   className="text-accent-400"
                 />{" "}
                 Leave a Review Here
-              </a>
+              </button>
             </div>
           </div>
         )}
 
-        {google.enabled && (
+        {hasGoogleReviews && (
           <div className="mb-4 flex justify-center gap-2">
             {[
               ["all", "All"],
@@ -430,8 +445,27 @@ export default function Reviews({ reviewsApi, googleApi, isAdmin }) {
           </div>
         )}
 
+        {!showForm && (
+          <div className="mt-10 text-center">
+            <button
+              type="button"
+              onClick={openForm}
+              aria-expanded={false}
+              aria-controls="review-form"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-slate-400 underline-offset-4 transition-colors hover:text-white hover:underline"
+            >
+              <FontAwesomeIcon
+                icon={faPenToSquare}
+                className="text-accent-400"
+              />
+              Worked with Angel? Leave a review
+            </button>
+          </div>
+        )}
+
         <div
           id="review-form"
+          hidden={!showForm}
           className="mx-auto mt-14 max-w-2xl scroll-mt-24 rounded-3xl border border-white/[0.08] bg-card p-6 shadow-2xl sm:p-8"
         >
           <h3 className="mb-1 text-center font-display text-xl font-bold text-white">
