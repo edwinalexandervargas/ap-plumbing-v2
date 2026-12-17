@@ -26,6 +26,26 @@
   --font-display: "Outfit Variable", ui-sans-serif, system-ui, sans-serif;
 }
 
+/* Page-wide content container: no fixed max width, so wide screens don't get
+   big empty margins. Side padding scales with the screen, capped at 2in (192px). */
+@utility site-container {
+  margin-inline: auto;
+  width: 100%;
+  padding-inline: 1rem;
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: clamp(2rem, 5vw, 12rem);
+  }
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
 html {
   scroll-behavior: smooth;
 }

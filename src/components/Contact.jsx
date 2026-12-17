@@ -117,8 +117,8 @@ export default function Contact() {
       className="relative overflow-hidden bg-night py-14 text-white sm:py-20"
     >
       <div className="pointer-events-none absolute inset-0 [background-size:24px_24px] bg-[radial-gradient(#38bdf8_1px,transparent_1px)] opacity-15" />
-      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mx-auto mb-14 max-w-3xl space-y-3 text-center">
+      <div className="site-container relative z-10">
+        <div className="mx-auto mb-8 max-w-3xl space-y-3 text-center sm:mb-14">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-accent-400/25 bg-accent-500/10 px-3 py-1 text-xs font-bold tracking-widest text-accent-400 uppercase">
             <FontAwesomeIcon icon={faHeadset} /> Free Estimates
           </span>
@@ -316,8 +316,8 @@ export default function Contact() {
           </div>
 
           {/* Call card + business info */}
-          <div className="flex flex-col justify-between space-y-6 lg:col-span-5">
-            <div className="relative overflow-hidden rounded-3xl border border-brand-400/30 bg-gradient-to-br from-[#0c4a6e] to-[#041a29] p-7 shadow-2xl sm:p-8">
+          <div className="order-first flex flex-col justify-between space-y-6 lg:order-none lg:col-span-5">
+            <div className="relative overflow-hidden rounded-3xl border border-brand-400/30 bg-gradient-to-br from-[#0c4a6e] to-[#041a29] p-6 shadow-2xl sm:p-8">
               <div className="mb-4 flex flex-col items-center gap-4 text-center sm:flex-row sm:text-left">
                 <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-accent-500 text-2xl text-white shadow-lg">
                   <FontAwesomeIcon icon={faPhone} />
@@ -343,7 +343,7 @@ export default function Contact() {
               </a>
             </div>
 
-            <div className="flex-1 space-y-5 rounded-3xl border border-white/10 bg-card p-7 shadow-xl sm:p-8">
+            <div className="hidden flex-1 space-y-5 rounded-3xl border border-white/10 bg-card p-7 shadow-xl sm:p-8 lg:block">
               <h4 className="border-b border-white/[0.08] pb-3 font-display text-lg font-bold text-white">
                 Business Info
               </h4>

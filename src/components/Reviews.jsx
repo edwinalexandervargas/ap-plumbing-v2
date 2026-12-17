@@ -112,6 +112,8 @@ export default function Reviews({ reviewsApi, googleApi, isAdmin }) {
 
   const countFor = (stars) =>
     [...reviews, ...google.reviews].filter((r) => r.rating === stars).length;
+  // only offer star filters when there's more than one rating to filter by
+  const ratingLevels = [5, 4, 3, 2, 1].filter((s) => countFor(s) > 0);
   const pickSource = (value) => {
     setSource(value);
     setVisibleReviewCount(REVIEWS_PER_BATCH);
@@ -203,7 +205,7 @@ export default function Reviews({ reviewsApi, googleApi, isAdmin }) {
       id="reviews"
       className="border-b border-white/[0.08] bg-surface py-14 sm:py-20"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="site-container">
         <div className="mx-auto mb-10 max-w-3xl space-y-3 text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/25 bg-amber-500/10 px-3 py-1 text-xs font-bold tracking-widest text-amber-400 uppercase">
             <FontAwesomeIcon icon={faStar} /> Customer Reviews
@@ -221,7 +223,7 @@ export default function Reviews({ reviewsApi, googleApi, isAdmin }) {
         </div>
 
         {(count > 0 || google.enabled) && (
-          <div className="mx-auto mb-10 flex max-w-4xl flex-col items-center justify-between gap-8 rounded-3xl border border-white/[0.08] bg-card p-6 shadow-xl sm:flex-row sm:p-8">
+          <div className="mb-10 flex flex-col items-center justify-between gap-8 rounded-3xl border border-white/[0.08] bg-card p-5 shadow-xl sm:flex-row sm:p-8">
             <div className="flex flex-wrap items-center justify-center gap-5 text-center sm:justify-start sm:text-left">
               {google.enabled && google.count > 0 && (
                 <a
@@ -281,19 +283,6 @@ export default function Reviews({ reviewsApi, googleApi, isAdmin }) {
                   />
                 </a>
               )}
-              <button
-                type="button"
-                onClick={openForm}
-                aria-expanded={showForm}
-                aria-controls="review-form"
-                className="inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-raised px-5 py-3 text-sm font-bold text-slate-200 shadow-md transition-all hover:bg-slate-700/60"
-              >
-                <FontAwesomeIcon
-                  icon={faPenToSquare}
-                  className="text-accent-400"
-                />{" "}
-                Leave a Review Here
-              </button>
             </div>
           </div>
         )}
@@ -316,6 +305,7 @@ export default function Reviews({ reviewsApi, googleApi, isAdmin }) {
           </div>
         )}
 
+        {ratingLevels.length > 1 && (
         <div className="mb-10 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
           <button
             onClick={() => {
@@ -326,9 +316,7 @@ export default function Reviews({ reviewsApi, googleApi, isAdmin }) {
           >
             All Reviews ({count + google.reviews.length})
           </button>
-          {[5, 4, 3, 2, 1]
-            .filter((s) => countFor(s) > 0)
-            .map((s) => (
+          {ratingLevels.map((s) => (
               <button
                 key={s}
                 onClick={() => {
@@ -342,6 +330,7 @@ export default function Reviews({ reviewsApi, googleApi, isAdmin }) {
               </button>
             ))}
         </div>
+        )}
 
         {loading ? (
           <p className="text-center text-slate-400">Loading reviews…</p>
@@ -452,7 +441,7 @@ export default function Reviews({ reviewsApi, googleApi, isAdmin }) {
               onClick={openForm}
               aria-expanded={false}
               aria-controls="review-form"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-slate-400 underline-offset-4 transition-colors hover:text-white hover:underline"
+              className="inline-flex items-center gap-2 py-3 text-sm font-semibold text-slate-400 underline-offset-4 transition-colors hover:text-white hover:underline"
             >
               <FontAwesomeIcon
                 icon={faPenToSquare}
