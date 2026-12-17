@@ -86,10 +86,17 @@ export default function Reviews({ reviewsApi, googleApi, isAdmin }) {
       ? googleItems
       : source === "site"
         ? siteItems
-        : [...siteItems, ...googleItems].sort((a, b) =>
-            String(b.date ?? "").localeCompare(String(a.date ?? "")),
-          );
+        : [...googleItems, ...siteItems]; // Google reviews lead; each list keeps its own order
   const visibleReviews = combined.slice(0, visibleReviewCount);
+
+  const googleCount = google.enabled ? (google.count ?? 0) : 0;
+  const totalReviews = count + googleCount;
+  const reviewSources =
+    googleCount > 0 && count > 0
+      ? "on Google and our site"
+      : googleCount > 0
+        ? "on Google"
+        : "";
 
   const countFor = (stars) =>
     [...reviews, ...google.reviews].filter((r) => r.rating === stars).length;
@@ -242,9 +249,8 @@ export default function Reviews({ reviewsApi, googleApi, isAdmin }) {
                   Trusted by local homeowners
                 </h3>
                 <p className="text-sm text-slate-400">
-                  {count + (google.count ?? 0)} customer review
-                  {count + (google.count ?? 0) === 1 ? "" : "s"} on Google and
-                  our site.
+                  {totalReviews} customer review{totalReviews === 1 ? "" : "s"}
+                  {reviewSources ? ` ${reviewSources}` : ""}.
                 </p>
               </div>
             </div>
@@ -344,9 +350,11 @@ export default function Reviews({ reviewsApi, googleApi, isAdmin }) {
                         : formatDate(r.date)}
                     </span>
                   </div>
-                  <p className="mb-4 text-sm leading-relaxed text-slate-300 italic">
-                    "{r.comment}"
-                  </p>
+                  {r.comment && (
+                    <p className="mb-4 text-sm leading-relaxed text-slate-300 italic">
+                      "{r.comment}"
+                    </p>
+                  )}
                 </div>
                 <div className="flex items-center gap-3 border-t border-white/[0.06] pt-3">
                   {r.photo ? (

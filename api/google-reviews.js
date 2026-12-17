@@ -15,7 +15,7 @@ export default async function handler(req, res) {
 
   // Not configured yet → tell the site to simply hide the Google section
   if (!key || !placeId) {
-    return res.status(200).json({ enabled: false });
+    return res.status(200).json({ enabled: false, reason: "not_configured" });
   }
 
   try {
@@ -28,7 +28,11 @@ export default async function handler(req, res) {
 
     if (!response.ok) {
       console.error("Places API error", response.status, await response.text());
-      return res.status(200).json({ enabled: false });
+      // Short cache so a broken key doesn't hit Google on every page view
+      res.setHeader("Cache-Control", "public, s-maxage=60");
+      return res
+        .status(200)
+        .json({ enabled: false, reason: "places_error", status: response.status });
     }
 
     const place = await response.json();
@@ -62,6 +66,6 @@ export default async function handler(req, res) {
     });
   } catch (err) {
     console.error("google-reviews failed", err);
-    return res.status(200).json({ enabled: false });
+    return res.status(200).json({ enabled: false, reason: "request_failed" });
   }
 }
