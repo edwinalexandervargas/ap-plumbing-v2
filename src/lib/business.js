@@ -10,7 +10,7 @@ import {
 
 // One place for every business detail — update here, the whole site updates.
 export const business = {
-  name: "AP Plumbing",
+  name: "AP Plumbing & Rooter",
   owner: "Angel Perez",
   phoneDisplay: "(323) 239-7204",
   phoneHref: "tel:3232397204",
@@ -20,6 +20,19 @@ export const business = {
   serviceArea: "Los Angeles & San Gabriel Valley",
   serviceAreaShort: "LA & SGV",
   badges: ["Licensed & Insured", "24/7 Emergency", "Free Estimates"],
+  // Same cities as Angel's Google Business Profile service area
+  cities: [
+    "Covina",
+    "Glendora",
+    "San Dimas",
+    "La Verne",
+    "Claremont",
+    "Pomona",
+    "Hacienda Heights",
+    "Monrovia",
+    "Duarte",
+    "Arcadia",
+  ],
 };
 
 export const navLinks = [
@@ -29,8 +42,8 @@ export const navLinks = [
 ];
 
 export const aboutParagraphs = [
-  "Hi, I'm Angel Perez, the owner and operator of AP Plumbing. I've been passionate about plumbing since I was 18 years old, and have spent years mastering my craft to provide the best service possible to my customers.",
-  "At AP Plumbing, I believe in honest, reliable, and affordable service. Whether it's a small leak or a major repair, I treat every job with the same dedication and attention to detail.",
+  "Hi, I'm Angel Perez, the owner and operator of AP Plumbing & Rooter. I've been passionate about plumbing since I was 18 years old, and have spent years mastering my craft to provide the best service possible to my customers.",
+  "At AP Plumbing & Rooter, I believe in honest, reliable, and affordable service. Whether it's a small leak or a major repair, I treat every job with the same dedication and attention to detail.",
 ];
 
 // tone: color of the icon tile (brand | amber | red)
