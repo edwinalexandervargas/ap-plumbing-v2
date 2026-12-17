@@ -15,7 +15,7 @@ export default function Header({ average }) {
 
   return (
     <header className="glass-nav sticky top-0 z-40 border-b border-white/[0.08]">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="site-container">
         <div className="flex h-20 items-center justify-between gap-3 xl:gap-5">
           <a href="#hero" className="group flex items-center gap-3">
             <img

@@ -13,26 +13,28 @@ export default function Hero({ average, count }) {
   return (
     <section
       id="hero"
-      className="hero-mesh relative overflow-hidden border-b border-white/[0.08] pt-12 pb-16 lg:pt-20 lg:pb-24"
+      className="hero-mesh relative overflow-hidden border-b border-white/[0.08] pt-8 pb-12 sm:pt-12 sm:pb-16 lg:pt-20 lg:pb-24"
     >
-      <div className="relative z-10 mx-auto max-w-4xl space-y-7 px-4 text-center sm:px-6 lg:px-8">
+      <div className="site-container relative z-10 max-w-5xl space-y-5 text-center sm:space-y-7 2xl:max-w-6xl">
         <div className="inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-white/10 bg-card px-3.5 py-1.5 text-xs font-semibold text-slate-300">
           <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]" />
-          <span>Serving {business.serviceArea}</span>
+          {/* short version on phones so the pill stays on one line */}
+          <span className="sm:hidden">Serving {business.serviceAreaShort}</span>
+          <span className="hidden sm:inline">Serving {business.serviceArea}</span>
           <span className="text-slate-600">•</span>
           <span className="font-bold text-brand-400">
-            CA Lic. No. {business.license}
+            <span className="hidden sm:inline">CA </span>Lic. No. {business.license}
           </span>
         </div>
 
-        <h1 className="font-display text-4xl leading-[1.12] font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+        <h1 className="font-display text-4xl leading-[1.12] font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl 2xl:text-7xl">
           Your Local Plumber in the <br className="hidden sm:inline" />
           <span className="bg-gradient-to-r from-brand-400 via-sky-300 to-teal-300 bg-clip-text text-transparent">
             San Gabriel Valley
           </span>
         </h1>
 
-        <p className="mx-auto max-w-2xl text-lg leading-relaxed text-slate-300 sm:text-xl">
+        <p className="mx-auto max-w-2xl text-base leading-relaxed text-slate-300 sm:text-xl">
           Honest, prompt work straight from owner-operator{" "}
           <strong className="font-bold text-white">{business.owner}</strong>.
           From emergency leaks and drain clearing to water heaters and gas lines

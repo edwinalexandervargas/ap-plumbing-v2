@@ -24,7 +24,7 @@ export default function Services() {
 
   return (
     <section id="services" className="border-b border-white/[0.08] bg-night py-14 sm:py-20">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="site-container">
         <div className="mx-auto mb-8 max-w-3xl space-y-3 text-center md:mb-14">
           <span className="inline-flex items-center gap-1.5 rounded-full border border-brand-500/30 bg-brand-900/60 px-3 py-1 text-xs font-bold tracking-widest text-brand-400 uppercase">
             <FontAwesomeIcon icon={faWrench} /> What We Do
@@ -34,7 +34,7 @@ export default function Services() {
         </div>
 
         {/* Phones: compact one-line rows (tap opens details). md+: full cards. */}
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-6 lg:grid-cols-3 2xl:grid-cols-4">
           {regular.map((s) => (
             <button
               key={s.title}
@@ -57,14 +57,14 @@ export default function Services() {
                   <span className="underline group-hover:no-underline">Details →</span>
                 </div>
               </div>
-              <FontAwesomeIcon icon={faChevronRight} className="shrink-0 text-sm text-slate-500 md:hidden" />
+              <span aria-hidden="true" className="shrink-0 text-sm text-slate-500 md:hidden"><FontAwesomeIcon icon={faChevronRight} /></span>
             </button>
           ))}
 
           {featured && (
             <button
               onClick={() => setSelected(featured)}
-              className="service-card group flex items-center gap-4 rounded-2xl border border-white/[0.08] bg-card p-4 text-left shadow-lg md:col-span-2 md:gap-5 md:p-7 lg:col-span-3"
+              className="service-card group flex items-center gap-4 rounded-2xl border border-white/[0.08] bg-card p-4 text-left shadow-lg md:col-span-2 md:gap-5 md:p-7 lg:col-span-3 2xl:col-span-2"
             >
               <IconTile service={featured} size="h-11 w-11 text-lg md:h-14 md:w-14 md:text-2xl" />
               <div className="min-w-0 flex-1">
@@ -74,7 +74,7 @@ export default function Services() {
                 </div>
                 <p className="mt-1 hidden max-w-2xl text-sm leading-relaxed text-slate-400 md:block">{featured.description}</p>
               </div>
-              <FontAwesomeIcon icon={faChevronRight} className="shrink-0 text-sm text-slate-500 md:hidden" />
+              <span aria-hidden="true" className="shrink-0 text-sm text-slate-500 md:hidden"><FontAwesomeIcon icon={faChevronRight} /></span>
               <span className="hidden shrink-0 text-xs font-bold text-brand-400 underline group-hover:no-underline md:inline">Details →</span>
             </button>
           )}

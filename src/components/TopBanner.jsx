@@ -4,8 +4,8 @@ import { business } from "../lib/business";
 
 export default function TopBanner() {
   return (
-    <div className="relative z-50 border-b border-brand-500/20 bg-gradient-to-r from-[#031926] via-[#082f49] to-[#0c4a6e] px-4 py-2 text-xs text-white shadow-md sm:text-sm">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-3">
+    <div className="relative z-50 border-b border-brand-500/20 bg-gradient-to-r from-[#031926] via-[#082f49] to-[#0c4a6e] py-2 text-xs text-white shadow-md sm:text-sm">
+      <div className="site-container flex items-center justify-between gap-3">
         <div className="flex items-center gap-2 overflow-hidden font-medium whitespace-nowrap">
           <span className="relative mr-1 flex h-2.5 w-2.5">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />

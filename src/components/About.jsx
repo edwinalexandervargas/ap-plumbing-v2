@@ -14,10 +14,10 @@ export default function About() {
       id="about"
       className="border-b border-white/[0.08] bg-surface py-14 sm:py-20"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div className="site-container">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-          <div className="order-2 lg:order-1 lg:col-span-5">
-            <div className="relative mx-auto max-w-md overflow-hidden rounded-3xl border border-white/10 bg-card shadow-2xl">
+          <div className="lg:col-span-5">
+            <div className="relative mx-auto max-w-md overflow-hidden rounded-3xl border border-white/10 bg-card shadow-2xl 2xl:max-w-lg">
               <img
                 src={angel}
                 srcSet={`${angel400} 400w, ${angel} 560w`}
@@ -27,7 +27,7 @@ export default function About() {
                 height="750"
                 loading="lazy"
                 decoding="async"
-                className="h-[420px] w-full object-cover object-top"
+                className="h-[340px] w-full object-cover object-top sm:h-[420px]"
               />
               <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-night/95 via-transparent to-transparent p-6 text-white">
                 <p className="text-xs font-bold tracking-wider text-accent-400 uppercase">
@@ -40,7 +40,7 @@ export default function About() {
             </div>
           </div>
 
-          <div className="order-1 space-y-6 lg:order-2 lg:col-span-7">
+          <div className="space-y-6 lg:col-span-7 lg:max-w-2xl 2xl:max-w-3xl">
             <div className="mx-auto flex w-fit items-center gap-2 rounded-lg border border-brand-500/30 bg-brand-900/60 px-3 py-1 text-sm font-bold tracking-wider text-brand-400 uppercase lg:mx-0">
               <FontAwesomeIcon icon={faUserShield} /> Meet the Owner
             </div>
@@ -57,14 +57,14 @@ export default function About() {
             <div className="flex flex-wrap items-center gap-4 pt-2">
               <a
                 href="#services"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-800 px-6 py-3.5 font-bold text-white transition-colors hover:bg-slate-700"
+                className="hidden items-center gap-2 rounded-xl border border-slate-700 bg-slate-800 px-6 py-3.5 sm:inline-flex font-bold text-white transition-colors hover:bg-slate-700"
               >
                 View Services{" "}
                 <FontAwesomeIcon icon={faArrowDown} className="text-xs" />
               </a>
               <a
                 href={business.phoneHref}
-                className="inline-flex items-center gap-2 rounded-xl border border-brand-500/40 bg-brand-900/30 px-4 py-3 font-bold text-brand-400 transition-colors hover:bg-brand-900/50 hover:text-brand-300"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-brand-500/40 bg-brand-900/30 px-4 py-3.5 sm:w-auto font-bold text-brand-400 transition-colors hover:bg-brand-900/50 hover:text-brand-300"
               >
                 <FontAwesomeIcon icon={faPhone} /> Call Angel:{" "}
                 {business.phoneDisplay}
