@@ -29,20 +29,20 @@ export default function Header({ average }) {
     <header className="glass-nav sticky top-0 z-40 border-b border-white/[0.08]">
       <div className="site-container">
         <div className="flex h-20 items-center justify-between gap-3 xl:gap-5">
-          <a href="#hero" className="group flex items-center gap-3">
+          <div className="flex items-center gap-3">
             <img
               src={logo}
               alt={`${business.name} logo`}
               width="138"
               height="96"
-              className="h-11 w-auto rounded-lg sm:h-12 bg-white p-1 transition-transform group-hover:scale-105"
+              className="h-11 w-auto rounded-lg sm:h-12 bg-white p-1"
             />
             <div className="hidden flex-col sm:flex">
               <span className="font-display text-xl leading-none font-extrabold tracking-tight text-brand-400 sm:text-2xl">
                 AP <span className="text-white">PLUMBING & ROOTER</span>
               </span>
             </div>
-          </a>
+          </div>
 
           <nav className="hidden items-center gap-6 text-sm font-semibold text-slate-300 xl:flex xl:gap-7">
             {navLinks.map((l) => (
