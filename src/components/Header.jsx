@@ -69,7 +69,9 @@ export default function Header({ average }) {
               aria-label={`Call ${business.owner} at ${business.phoneDisplay}`}
               className="group inline-flex items-center gap-2 rounded-xl border border-brand-400/30 bg-brand-600 h-11 px-4 text-sm font-bold text-white shadow-md shadow-brand-600/20 transition-all hover:bg-brand-500 active:scale-95 sm:h-auto sm:py-2.5 sm:shadow-lg sm:shadow-brand-600/30 xl:px-3.5"
             >
-              <FontAwesomeIcon icon={faPhoneVolume} className="text-sm text-accent-400 sm:hidden" />
+              <span aria-hidden="true" className="text-sm text-accent-400 sm:hidden">
+                <FontAwesomeIcon icon={faPhoneVolume} />
+              </span>
               <span className="hidden h-7 w-7 items-center justify-center rounded-lg bg-white/20 text-accent-400 transition-transform group-hover:rotate-12 sm:flex">
                 <FontAwesomeIcon icon={faPhoneVolume} className="text-sm" />
               </span>
