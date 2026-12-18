@@ -433,21 +433,54 @@ export default function Reviews({ reviewsApi, googleApi, isAdmin }) {
           </div>
         )}
 
+        {/* Google first: new reviews also help Angel's Google ranking.
+            The site form stays as a backup for people without a Google account. */}
         {!showForm && (
-          <div className="mt-10 text-center">
-            <button
-              type="button"
-              onClick={openForm}
-              aria-expanded={false}
-              aria-controls="review-form"
-              className="inline-flex items-center gap-2 py-3 text-sm font-semibold text-slate-400 underline-offset-4 transition-colors hover:text-white hover:underline"
-            >
-              <FontAwesomeIcon
-                icon={faPenToSquare}
-                className="text-accent-400"
-              />
-              Worked with Angel? Leave a review
-            </button>
+          <div className="mt-10 flex flex-col items-center gap-3 text-center">
+            <p className="text-sm font-semibold text-slate-300">
+              Worked with Angel? Share your experience.
+            </p>
+            {google.enabled && google.writeReviewUrl ? (
+              <>
+                <a
+                  href={google.writeReviewUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-brand-400/30 bg-brand-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-brand-600/30 transition-all hover:bg-brand-500"
+                >
+                  <FontAwesomeIcon icon={faGoogle} aria-hidden="true" />
+                  Leave a Google review
+                  <FontAwesomeIcon
+                    icon={faArrowUpRightFromSquare}
+                    className="text-xs"
+                    aria-hidden="true"
+                  />
+                </a>
+                <button
+                  type="button"
+                  onClick={openForm}
+                  aria-expanded={false}
+                  aria-controls="review-form"
+                  className="py-2 text-xs font-medium text-slate-400 underline underline-offset-4 transition-colors hover:text-white"
+                >
+                  No Google account? Leave a review here instead
+                </button>
+              </>
+            ) : (
+              <button
+                type="button"
+                onClick={openForm}
+                aria-expanded={false}
+                aria-controls="review-form"
+                className="inline-flex items-center gap-2 py-3 text-sm font-semibold text-slate-400 underline-offset-4 transition-colors hover:text-white hover:underline"
+              >
+                <FontAwesomeIcon
+                  icon={faPenToSquare}
+                  className="text-accent-400"
+                />
+                Leave a review
+              </button>
+            )}
           </div>
         )}
 
