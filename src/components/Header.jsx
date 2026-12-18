@@ -62,18 +62,23 @@ export default function Header({ average }) {
           </nav>
 
           <div className="flex items-center gap-3">
+            {/* Phones: compact "Call" button (the hero shows the full number right below).
+                sm and up: label + full number. */}
             <a
               href={business.phoneHref}
-              className="group inline-flex items-center gap-2 rounded-xl border border-brand-400/30 bg-brand-600 px-4 py-2.5 text-sm font-bold text-white shadow-lg shadow-brand-600/30 transition-all hover:bg-brand-500 active:scale-95 xl:px-3.5 xl:py-2.5"
+              aria-label={`Call ${business.owner} at ${business.phoneDisplay}`}
+              className="group inline-flex items-center gap-2 rounded-xl border border-brand-400/30 bg-brand-600 h-11 px-4 text-sm font-bold text-white shadow-md shadow-brand-600/20 transition-all hover:bg-brand-500 active:scale-95 sm:h-auto sm:py-2.5 sm:shadow-lg sm:shadow-brand-600/30 xl:px-3.5"
             >
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/20 text-accent-400 transition-transform group-hover:rotate-12">
+              <FontAwesomeIcon icon={faPhoneVolume} className="text-sm text-accent-400 sm:hidden" />
+              <span className="hidden h-7 w-7 items-center justify-center rounded-lg bg-white/20 text-accent-400 transition-transform group-hover:rotate-12 sm:flex">
                 <FontAwesomeIcon icon={faPhoneVolume} className="text-sm" />
               </span>
-              <span className="text-left leading-none">
-                <span className="hidden text-[10px] font-bold text-sky-200 uppercase sm:block">
+              <span className="leading-none sm:hidden">Call</span>
+              <span className="hidden text-left leading-none sm:block">
+                <span className="block text-[10px] font-bold text-sky-200 uppercase">
                   Call Angel Direct
                 </span>
-                <span className="text-xs font-extrabold tracking-tight sm:text-sm">
+                <span className="text-sm font-extrabold tracking-tight">
                   {business.phoneDisplay}
                 </span>
               </span>
@@ -89,7 +94,7 @@ export default function Header({ average }) {
               onClick={() => setOpen(!open)}
               aria-label="Toggle navigation menu"
               aria-expanded={open}
-              className="inline-flex rounded-xl border border-white/10 p-2.5 text-slate-300 hover:bg-slate-800/80 hover:text-brand-400 xl:hidden"
+              className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 text-slate-300 hover:bg-slate-800/80 hover:text-brand-400 xl:hidden"
             >
               <FontAwesomeIcon
                 icon={open ? faXmark : faBars}
