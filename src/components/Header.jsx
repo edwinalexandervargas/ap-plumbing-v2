@@ -133,14 +133,14 @@ export default function Header({ average }) {
           <div className="flex gap-2 border-t border-slate-800 pt-2">
             <a
               href={business.phoneHref}
-              className="flex-1 rounded-xl bg-brand-600 py-2.5 text-center text-sm font-bold text-white"
+              className="flex-1 rounded-xl border border-brand-400/30 bg-brand-600 py-2.5 text-center text-sm font-bold text-white shadow-lg shadow-brand-600/30 transition-all hover:-translate-y-0.5 hover:bg-brand-500"
             >
               Call Now
             </a>
             <a
               href="#contact"
               onClick={(e) => goTo(e, "#contact")}
-              className="flex-1 rounded-xl bg-accent-500 py-2.5 text-center text-sm font-bold text-ink"
+              className="flex-1 rounded-xl border border-accent-400/40 bg-accent-500 py-2.5 text-center text-sm font-bold text-ink shadow-lg shadow-accent-500/30 transition-all hover:-translate-y-0.5 hover:bg-accent-600"
             >
               Get Quote
             </a>
