@@ -222,7 +222,7 @@ export default function Reviews({ reviewsApi, googleApi, isAdmin }) {
         </div>
 
         {(count > 0 || google.enabled) && (
-          <div className="mb-10 flex flex-col items-center justify-between gap-8 rounded-3xl border border-white/[0.08] bg-card p-5 shadow-xl sm:flex-row sm:p-8">
+          <div className="mb-10 flex flex-col items-center justify-center gap-8 rounded-3xl border border-white/[0.08] bg-card p-5 shadow-xl sm:flex-row sm:p-8">
             <div className="flex flex-wrap items-center justify-center gap-5 text-center sm:justify-start sm:text-left">
               {google.enabled && google.count > 0 && (
                 <a
@@ -266,22 +266,6 @@ export default function Reviews({ reviewsApi, googleApi, isAdmin }) {
                   {reviewSources ? ` ${reviewSources}` : ""}.
                 </p>
               </div>
-            </div>
-            <div className="flex flex-col gap-2 sm:items-end">
-              {google.enabled && (
-                <a
-                  href={google.writeReviewUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-brand-400/30 bg-brand-600 px-5 py-3 text-sm font-bold text-white shadow-md transition-all hover:bg-brand-500"
-                >
-                  Review us on Google{" "}
-                  <FontAwesomeIcon
-                    icon={faArrowUpRightFromSquare}
-                    className="text-xs"
-                  />
-                </a>
-              )}
             </div>
           </div>
         )}
