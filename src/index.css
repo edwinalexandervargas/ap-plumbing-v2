@@ -139,12 +139,14 @@ section[id] {
 .service-card {
   transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
 }
-.service-card:hover {
-  transform: translateY(-6px);
-  border-color: rgb(56 189 248 / 0.45);
-  box-shadow:
-    0 20px 30px -10px rgb(2 132 199 / 0.25),
-    0 0 15px rgb(20 159 224 / 0.12);
+@media (hover: hover) and (min-width: 48rem) {
+  .service-card:hover {
+    transform: translateY(-6px);
+    border-color: rgb(56 189 248 / 0.45);
+    box-shadow:
+      0 20px 30px -10px rgb(2 132 199 / 0.25),
+      0 0 15px rgb(20 159 224 / 0.12);
+  }
 }
 
 .field {

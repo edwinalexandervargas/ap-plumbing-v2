@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faWrench, faChevronRight, faPhone, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { business, services } from "../lib/business";
@@ -17,8 +17,81 @@ function IconTile({ service, size = "h-14 w-14 text-2xl" }) {
   );
 }
 
+// true on screens 768px and wider (Tailwind's md); false while prerendering
+function useIsDesktop() {
+  const [isDesktop, setIsDesktop] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 768px)");
+    const update = () => setIsDesktop(mq.matches);
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
+  }, []);
+  return isDesktop;
+}
+
+const panelId = (service) =>
+  `service-${service.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`;
+
+// Phones only: the details that open under a service row (accordion)
+function MobileDetails({ service, open, onQuote }) {
+  return (
+    <div
+      id={panelId(service)}
+      inert={!open}
+      className={`grid transition-[grid-template-rows] duration-300 ease-out md:hidden ${
+        open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+      }`}
+    >
+      <div className="overflow-hidden">
+        <div className="space-y-4 border-t border-white/[0.06] px-4 pt-3 pb-4">
+          <p className="text-sm leading-relaxed text-slate-300">{service.description}</p>
+          <div className="flex gap-2">
+            <a
+              href={business.phoneHref}
+              className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-brand-400/30 bg-brand-600 py-3 text-sm font-bold text-white shadow-lg shadow-brand-600/30 transition-colors hover:bg-brand-500"
+            >
+              <FontAwesomeIcon icon={faPhone} /> Call Angel
+            </a>
+            <a
+              href="#contact"
+              onClick={onQuote}
+              className="flex-1 rounded-xl border border-white/10 bg-slate-800 py-3 text-center text-sm font-bold text-white transition-colors hover:bg-slate-700"
+            >
+              Free Quote
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Chevron({ open }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`shrink-0 text-sm text-slate-500 transition-transform duration-300 md:hidden ${open ? "rotate-90 text-brand-400" : ""}`}
+    >
+      <FontAwesomeIcon icon={faChevronRight} />
+    </span>
+  );
+}
+
 export default function Services() {
-  const [selected, setSelected] = useState(null);
+  const [selected, setSelected] = useState(null); // desktop: details popup
+  const [openTitle, setOpenTitle] = useState(null); // phones: which row is expanded
+  const isDesktop = useIsDesktop();
+
+  // Desktop opens the popup; phones expand the row in place (only one open at a time)
+  const choose = (s) => {
+    if (isDesktop) setSelected(s);
+    else setOpenTitle((t) => (t === s.title ? null : s.title));
+  };
+  const rowProps = (s) =>
+    isDesktop
+      ? {}
+      : { "aria-expanded": openTitle === s.title, "aria-controls": panelId(s) };
   const regular = services.filter((s) => !s.featured);
   const featured = services.find((s) => s.featured);
 
@@ -33,50 +106,62 @@ export default function Services() {
           <p className="text-base text-slate-400 sm:text-lg">Tap any service for details, or call for a quick estimate.</p>
         </div>
 
-        {/* Phones: compact one-line rows (tap opens details). md+: full cards. */}
+        {/* Phones: compact rows that expand in place. md+: full cards that open a details popup. */}
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2 md:gap-6 lg:grid-cols-3 2xl:grid-cols-4">
           {regular.map((s) => (
-            <button
+            <div
               key={s.title}
-              onClick={() => setSelected(s)}
-              className="service-card group flex items-center gap-4 rounded-2xl border border-white/[0.08] bg-card p-4 text-left shadow-lg md:flex-col md:items-stretch md:justify-between md:gap-0 md:p-7"
+              className="service-card group flex flex-col rounded-2xl border border-white/[0.08] bg-card shadow-lg"
             >
-              <div className="md:mb-6">
-                <IconTile service={s} size="h-11 w-11 text-lg md:h-14 md:w-14 md:text-2xl" />
-              </div>
-              <div className="min-w-0 flex-1 md:flex md:flex-col md:justify-between">
-                <div>
-                  <h3 className="font-display text-base font-bold text-white transition-colors group-hover:text-brand-400 md:mb-2 md:text-xl">
-                    {s.title}
-                  </h3>
-                  <p className="text-xs font-semibold text-brand-400 md:hidden">{s.tag}</p>
-                  <p className="mb-4 hidden text-sm leading-relaxed text-slate-400 md:block">{s.description}</p>
+              <button
+                type="button"
+                onClick={() => choose(s)}
+                {...rowProps(s)}
+                className="flex w-full items-center gap-4 p-4 text-left md:h-full md:flex-col md:items-stretch md:justify-between md:gap-0 md:p-7"
+              >
+                <div className="md:mb-6">
+                  <IconTile service={s} size="h-11 w-11 text-lg md:h-14 md:w-14 md:text-2xl" />
                 </div>
-                <div className="hidden w-full items-center justify-between border-t border-white/[0.06] pt-4 text-xs font-semibold text-brand-400 md:flex">
-                  <span>{s.tag}</span>
-                  <span className="underline group-hover:no-underline">Details →</span>
+                <div className="min-w-0 flex-1 md:flex md:flex-col md:justify-between">
+                  <div>
+                    <h3 className="font-display text-base font-bold text-white transition-colors group-hover:text-brand-400 md:mb-2 md:text-xl">
+                      {s.title}
+                    </h3>
+                    <p className="text-xs font-semibold text-brand-400 md:hidden">{s.tag}</p>
+                    <p className="mb-4 hidden text-sm leading-relaxed text-slate-400 md:block">{s.description}</p>
+                  </div>
+                  <div className="hidden w-full items-center justify-between border-t border-white/[0.06] pt-4 text-xs font-semibold text-brand-400 md:flex">
+                    <span>{s.tag}</span>
+                    <span className="underline group-hover:no-underline">Details →</span>
+                  </div>
                 </div>
-              </div>
-              <span aria-hidden="true" className="shrink-0 text-sm text-slate-500 md:hidden"><FontAwesomeIcon icon={faChevronRight} /></span>
-            </button>
+                <Chevron open={openTitle === s.title} />
+              </button>
+              <MobileDetails service={s} open={openTitle === s.title} onQuote={() => setOpenTitle(null)} />
+            </div>
           ))}
 
           {featured && (
-            <button
-              onClick={() => setSelected(featured)}
-              className="service-card group flex items-center gap-4 rounded-2xl border border-white/[0.08] bg-card p-4 text-left shadow-lg md:col-span-2 md:gap-5 md:p-7 lg:col-span-3 2xl:col-span-2"
-            >
-              <IconTile service={featured} size="h-11 w-11 text-lg md:h-14 md:w-14 md:text-2xl" />
-              <div className="min-w-0 flex-1">
-                <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="font-display text-base font-bold text-white transition-colors group-hover:text-brand-400 md:text-xl">{featured.title}</h3>
-                  <span className="rounded-full border border-red-500/30 bg-red-500/20 px-2 py-0.5 text-[10px] font-bold text-red-300 uppercase">{featured.tag}</span>
+            <div className="service-card group flex flex-col rounded-2xl border border-white/[0.08] bg-card shadow-lg md:col-span-2 lg:col-span-3 2xl:col-span-2">
+              <button
+                type="button"
+                onClick={() => choose(featured)}
+                {...rowProps(featured)}
+                className="flex w-full items-center gap-4 p-4 text-left md:h-full md:gap-5 md:p-7"
+              >
+                <IconTile service={featured} size="h-11 w-11 text-lg md:h-14 md:w-14 md:text-2xl" />
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h3 className="font-display text-base font-bold text-white transition-colors group-hover:text-brand-400 md:text-xl">{featured.title}</h3>
+                    <span className="rounded-full border border-red-500/30 bg-red-500/20 px-2 py-0.5 text-[10px] font-bold text-red-300 uppercase">{featured.tag}</span>
+                  </div>
+                  <p className="mt-1 hidden max-w-2xl text-sm leading-relaxed text-slate-400 md:block">{featured.description}</p>
                 </div>
-                <p className="mt-1 hidden max-w-2xl text-sm leading-relaxed text-slate-400 md:block">{featured.description}</p>
-              </div>
-              <span aria-hidden="true" className="shrink-0 text-sm text-slate-500 md:hidden"><FontAwesomeIcon icon={faChevronRight} /></span>
-              <span className="hidden shrink-0 text-xs font-bold text-brand-400 underline group-hover:no-underline md:inline">Details →</span>
-            </button>
+                <Chevron open={openTitle === featured.title} />
+                <span className="hidden shrink-0 text-xs font-bold text-brand-400 underline group-hover:no-underline md:inline">Details →</span>
+              </button>
+              <MobileDetails service={featured} open={openTitle === featured.title} onQuote={() => setOpenTitle(null)} />
+            </div>
           )}
         </div>
 
