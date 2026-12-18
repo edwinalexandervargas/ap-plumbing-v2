@@ -46,6 +46,24 @@ h3 {
   text-wrap: balance;
 }
 
+/* Hand cursor on everything clickable. Tailwind v4 resets buttons to the arrow cursor. */
+@layer base {
+  a[href],
+  button:not(:disabled),
+  [role="button"],
+  summary,
+  label[for],
+  select,
+  input[type="checkbox"],
+  input[type="radio"],
+  input[type="submit"] {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
 section[id] {
   scroll-margin-top: 5rem;
 }
