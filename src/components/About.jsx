@@ -1,9 +1,5 @@
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import {
-  faUserShield,
-  faArrowDown,
-  faPhone,
-} from "@fortawesome/free-solid-svg-icons";
+import { faUserShield } from "@fortawesome/free-solid-svg-icons";
 import angel from "../assets/angel.webp";
 import angel400 from "../assets/angel-400.webp";
 import { business, aboutParagraphs } from "../lib/business";
@@ -52,23 +48,6 @@ export default function About() {
               {aboutParagraphs.map((p) => (
                 <p key={p.slice(0, 20)}>{p}</p>
               ))}
-            </div>
-
-            <div className="flex flex-wrap items-center gap-4 pt-2">
-              <a
-                href="#services"
-                className="hidden items-center gap-2 rounded-xl border border-slate-700 bg-slate-800 px-6 py-3.5 sm:inline-flex font-bold text-white transition-colors hover:bg-slate-700"
-              >
-                View Services{" "}
-                <FontAwesomeIcon icon={faArrowDown} className="text-xs" />
-              </a>
-              <a
-                href={business.phoneHref}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-brand-500/40 bg-brand-900/30 px-4 py-3.5 sm:w-auto font-bold text-brand-400 transition-colors hover:bg-brand-900/50 hover:text-brand-300"
-              >
-                <FontAwesomeIcon icon={faPhone} /> Call Angel:{" "}
-                {business.phoneDisplay}
-              </a>
             </div>
           </div>
         </div>
