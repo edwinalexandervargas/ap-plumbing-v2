@@ -87,6 +87,17 @@ export default function Reviews({ reviewsApi, googleApi, isAdmin }) {
     }, 0);
   };
 
+  // Back out of the site form (e.g. opened by mistake): collapse it and return to the
+  // Google button. What they typed is kept in case they come back.
+  const closeForm = () => {
+    setShowForm(false);
+    setTimeout(() => {
+      document
+        .getElementById("review-cta")
+        ?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 0);
+  };
+
   // In-house (Firestore) reviews + Google reviews, tagged by source
   const siteItems = filtered.map((r) => ({ ...r, source: "site" }));
   const googleItems = google.reviews.filter(
@@ -420,7 +431,10 @@ export default function Reviews({ reviewsApi, googleApi, isAdmin }) {
         {/* Google first: new reviews also help Angel's Google ranking.
             The site form stays as a backup for people without a Google account. */}
         {!showForm && (
-          <div className="mt-10 flex flex-col items-center gap-3 text-center">
+          <div
+            id="review-cta"
+            className="mt-10 flex flex-col items-center gap-3 text-center"
+          >
             <p className="text-sm font-semibold text-slate-300">
               Worked with Angel? Share your experience.
             </p>
@@ -476,9 +490,22 @@ export default function Reviews({ reviewsApi, googleApi, isAdmin }) {
           <h3 className="mb-1 text-center font-display text-xl font-bold text-white">
             Leave a Review
           </h3>
-          <p className="mb-6 text-center text-xs text-slate-400">
+          <p className="mb-2 text-center text-xs text-slate-400">
             Helps your neighbors find honest, reliable plumbing.
           </p>
+          {google.enabled && google.writeReviewUrl && (
+            <p className="mb-6 text-center text-xs">
+              <a
+                href={google.writeReviewUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 py-2 font-semibold text-brand-400 underline underline-offset-4 hover:text-brand-300"
+              >
+                <FontAwesomeIcon icon={faGoogle} aria-hidden="true" />
+                Have a Google account? Use Google instead
+              </a>
+            </p>
+          )}
           <form onSubmit={submit} className="space-y-4">
             <div className="text-center">
               <span className="mb-1 block text-xs font-semibold text-slate-300">
@@ -543,6 +570,13 @@ export default function Reviews({ reviewsApi, googleApi, isAdmin }) {
               className="w-full rounded-xl border border-brand-400/30 bg-brand-600 py-3 text-sm font-bold text-white shadow-lg shadow-brand-600/30 transition-all hover:bg-brand-500 disabled:opacity-60"
             >
               {status === "loading" ? "Submitting…" : "Submit Review"}
+            </button>
+            <button
+              type="button"
+              onClick={closeForm}
+              className="w-full py-2 text-center text-xs font-medium text-slate-400 transition-colors hover:text-white"
+            >
+              Cancel
             </button>
             {status === "needRating" && (
               <p className="text-center text-xs font-semibold text-amber-400">
