@@ -13,6 +13,18 @@ export default function Header({ average }) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 
+  // Mobile menu links: close the menu first, then scroll once it has finished collapsing.
+  // Scrolling while the header is still shrinking lands in the wrong spot, and iPhone
+  // Safari can cancel the scroll entirely.
+  const goTo = (e, href) => {
+    e.preventDefault();
+    close();
+    setTimeout(() => {
+      document.querySelector(href)?.scrollIntoView({ block: "start" });
+      history.replaceState(null, "", href);
+    }, 300); // matches the 280ms menu close animation
+  };
+
   return (
     <header className="glass-nav sticky top-0 z-40 border-b border-white/[0.08]">
       <div className="site-container">
@@ -100,7 +112,7 @@ export default function Header({ average }) {
             <a
               key={l.href}
               href={l.href}
-              onClick={close}
+              onClick={(e) => goTo(e, l.href)}
               className="block py-1.5 font-semibold text-slate-200 hover:text-brand-400"
             >
               {l.label}
@@ -120,7 +132,7 @@ export default function Header({ average }) {
             </a>
             <a
               href="#contact"
-              onClick={close}
+              onClick={(e) => goTo(e, "#contact")}
               className="flex-1 rounded-xl bg-accent-500 py-2.5 text-center text-sm font-bold text-ink"
             >
               Get Quote
