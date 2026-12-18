@@ -6,6 +6,7 @@ import {
   faTrash,
   faArrowUpRightFromSquare,
 } from "@fortawesome/free-solid-svg-icons";
+import { faGoogle } from "@fortawesome/free-brands-svg-icons";
 import Stars from "./Stars";
 
 const avatarTones = [
@@ -27,10 +28,8 @@ const initials = (name) =>
 
 function GoogleBadge() {
   return (
-    <span className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2 py-0.5 text-[10px] font-bold text-slate-300">
-      <span className="font-extrabold">
-        <span className="text-[#4285F4]">G</span>
-      </span>
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 py-1 pr-2.5 pl-2 text-[11px] font-semibold text-slate-200 transition-colors hover:border-white/25 hover:bg-white/10">
+      <FontAwesomeIcon icon={faGoogle} className="text-[12px] text-[#4285F4]" aria-hidden="true" />
       Google
     </span>
   );
