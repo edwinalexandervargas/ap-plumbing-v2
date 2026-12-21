@@ -46,3 +46,19 @@ test("if EmailJS is down, the visitor sees an error and can call instead", async
   await expect(page.getByText(/Something went wrong. Please try again or call directly/)).toBeVisible();
   await expect(page.getByPlaceholder("John Doe")).toHaveValue("Maria Lopez");
 });
+
+test("the website review form won't submit without a name and an experience", async ({ page }) => {
+  await page.goto("/#reviews");
+  await page.getByRole("button", { name: "Leave a review" }).click();
+  const form = page.locator("#review-form");
+  await form.getByRole("button", { name: "5 stars" }).click();
+  await form.getByRole("button", { name: "Submit Review" }).click();
+
+  // the browser blocks the submit and flags the empty required fields
+  const missing = (placeholder) =>
+    form.getByPlaceholder(placeholder).evaluate((el) => el.validity.valueMissing);
+  expect(await missing(/Maria Gonzalez/)).toBe(true);
+  expect(await missing(/Tell us about/)).toBe(true);
+  await expect(form.getByText(/Thank you! Your review is posted/)).toHaveCount(0);
+  await expect(form.getByRole("button", { name: "Submit Review" })).toBeEnabled();
+});
