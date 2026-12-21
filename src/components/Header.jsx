@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faBars,
@@ -12,6 +12,28 @@ import { business, navLinks } from "../lib/business";
 export default function Header({ average }) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
+  const headerRef = useRef(null);
+  const toggleRef = useRef(null);
+
+  // While the mobile menu is open: a tap/click outside the header closes it,
+  // and Escape closes it and puts keyboard focus back on the menu button.
+  useEffect(() => {
+    if (!open) return undefined;
+    const onPointerDown = (e) => {
+      if (!headerRef.current?.contains(e.target)) setOpen(false);
+    };
+    const onKeyDown = (e) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      toggleRef.current?.focus();
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [open]);
 
   // Mobile menu links: close the menu first, then scroll once it has finished collapsing.
   // Scrolling while the header is still shrinking lands in the wrong spot, and iPhone
@@ -26,7 +48,7 @@ export default function Header({ average }) {
   };
 
   return (
-    <header className="glass-nav sticky top-0 z-40 border-b border-white/[0.08]">
+    <header ref={headerRef} className="glass-nav sticky top-0 z-40 border-b border-white/[0.08]">
       <div className="site-container">
         <div className="flex h-20 items-center justify-between gap-3 xl:gap-5">
           <div className="flex items-center gap-3">
@@ -93,6 +115,7 @@ export default function Header({ average }) {
               <FontAwesomeIcon icon={faArrowRight} className="text-xs" />
             </a>
             <button
+              ref={toggleRef}
               onClick={() => setOpen(!open)}
               aria-label="Toggle navigation menu"
               aria-expanded={open}
