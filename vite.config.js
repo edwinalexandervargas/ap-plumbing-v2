@@ -9,5 +9,6 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.js'],
     css: false,
+    exclude: ['e2e/**', 'node_modules/**'], // e2e/ is Playwright's (npm run test:e2e)
   },
 })
