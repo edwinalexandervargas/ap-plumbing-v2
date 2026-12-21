@@ -159,4 +159,37 @@ describe("leaving a review", () => {
     expect(await screen.findByText(/Something went wrong/)).toBeInTheDocument();
     expect(screen.getByPlaceholderText(/Maria Gonzalez/)).toHaveValue("Test Person");
   });
+
+  test("double-clicking Submit only saves one review", async () => {
+    const api = reviewsApi();
+    let finish;
+    api.addReview.mockReturnValue(new Promise((resolve) => (finish = resolve)));
+    render(<Reviews reviewsApi={api} googleApi={googleApi()} />);
+    await userEvent.click(screen.getByRole("button", { name: /No Google account/ }));
+
+    await userEvent.click(screen.getByRole("button", { name: "5 stars" }));
+    await userEvent.type(screen.getByPlaceholderText(/Maria Gonzalez/), "Test Person");
+    await userEvent.type(screen.getByPlaceholderText(/Tell us about/), "Great work");
+    await userEvent.dblClick(screen.getByRole("button", { name: "Submit Review" }));
+
+    expect(screen.getByRole("button", { name: "Submitting…" })).toBeDisabled();
+    finish();
+    expect(await screen.findByText(/Your review is posted/)).toBeInTheDocument();
+    expect(api.addReview).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("ratings box", () => {
+  test("shows Google's own rating and count, separate from the website's", () => {
+    const site = reviewsApi([siteReview("Nick Castro"), siteReview("Ann Lee")]); // site average 5.0
+    const google = { ...googleApi([googleReview("Lia Romero")]), rating: 4.8, count: 12 };
+    render(<Reviews reviewsApi={site} googleApi={google} />);
+
+    const googleTile = screen.getByText("12 on Google").closest("a");
+    expect(googleTile).toHaveTextContent("4.8");
+    expect(googleTile).toHaveAttribute("href", google.mapsUrl);
+    expect(screen.getByText("2 on our site").parentElement).toHaveTextContent("5.0");
+    // the total adds both sources; Google's count comes from Google, not the 5 reviews it sends
+    expect(screen.getByText(/14 customer reviews on Google and our site/)).toBeInTheDocument();
+  });
 });
