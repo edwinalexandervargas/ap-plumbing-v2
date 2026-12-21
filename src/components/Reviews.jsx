@@ -233,7 +233,7 @@ export default function Reviews({ reviewsApi, googleApi, isAdmin }) {
         </div>
 
         {(count > 0 || google.enabled) && (
-          <div className="mb-10 flex flex-col items-center justify-center gap-8 rounded-3xl border border-white/[0.08] bg-card p-5 shadow-xl sm:flex-row sm:p-8">
+          <div className="mb-10 flex flex-col items-center justify-center gap-8 rounded-3xl border border-white/[0.08] bg-card p-5 shadow-xl sm:mx-auto sm:w-fit sm:flex-row sm:px-10 sm:py-6">
             <div className="flex flex-wrap items-center justify-center gap-5 text-center sm:justify-start sm:text-left">
               {google.enabled && google.count > 0 && (
                 <a

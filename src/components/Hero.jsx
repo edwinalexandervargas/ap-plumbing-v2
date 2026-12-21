@@ -67,12 +67,12 @@ export default function Hero({ average, count, source = "site" }) {
           </a>
         )}
 
-        {/* Trust chips: one compact row that wraps on small screens */}
-        <ul className="flex flex-wrap items-center justify-center gap-2 border-t border-white/10 pt-6 sm:gap-3">
+        {/* Trust chips: 3 even tiles on phones, one row of pills from sm up */}
+        <ul className="grid grid-cols-3 gap-2 border-t border-white/10 pt-6 sm:flex sm:flex-wrap sm:items-center sm:justify-center sm:gap-3">
           {business.badges.map((b, i) => (
             <li
               key={b}
-              className="flex items-center gap-2 rounded-full border border-white/[0.08] bg-card/90 py-1.5 pr-3.5 pl-1.5 text-xs sm:text-sm"
+              className="flex flex-col items-center gap-1.5 rounded-2xl border border-white/[0.08] bg-card/90 px-1 py-2.5 text-center text-[11px] leading-tight sm:flex-row sm:gap-2 sm:rounded-full sm:py-1.5 sm:pr-3.5 sm:pl-1.5 sm:text-left sm:text-sm"
             >
               <span
                 className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[10px] font-bold ${checkTones[i]}`}
