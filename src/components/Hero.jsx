@@ -9,7 +9,7 @@ const checkTones = [
   "bg-brand-500/20 border-brand-500/40 text-brand-400",
 ];
 
-export default function Hero({ average, count }) {
+export default function Hero({ average, count, source = "site" }) {
   return (
     <section
       id="hero"
@@ -63,7 +63,7 @@ export default function Hero({ average, count }) {
             className="inline-flex items-center gap-2 text-sm font-semibold text-slate-300 transition-colors hover:text-white"
           >
             <Stars rating={Math.round(average)} className="text-sm" />
-            {average} from {count} customer review{count === 1 ? "" : "s"}
+            {average} from {count} {source === "google" ? "Google" : "customer"} review{count === 1 ? "" : "s"}
           </a>
         )}
 

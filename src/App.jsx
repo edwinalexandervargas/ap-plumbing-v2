@@ -15,11 +15,18 @@ export default function App() {
   const auth = useAuth();
   const googleApi = useGoogleReviews();
 
+  // Rating shown in the header and hero: Google's when Angel has Google reviews,
+  // otherwise the website's own reviews
+  const hasGoogle = googleApi.enabled && googleApi.count > 0 && googleApi.rating != null;
+  const rating = hasGoogle
+    ? { average: googleApi.rating.toFixed(1), count: googleApi.count, source: "google" }
+    : { average: reviewsApi.average, count: reviewsApi.count, source: "site" };
+
   return (
     <div className="min-h-screen bg-night font-sans text-slate-300 antialiased selection:bg-brand-500 selection:text-white">
-      <Header average={reviewsApi.average} />
+      <Header average={rating.average} />
       <main>
-        <Hero average={reviewsApi.average} count={reviewsApi.count} />
+        <Hero average={rating.average} count={rating.count} source={rating.source} />
         <About />
         <Services />
         <Reviews reviewsApi={reviewsApi} googleApi={googleApi} isAdmin={auth.isAdmin} />
