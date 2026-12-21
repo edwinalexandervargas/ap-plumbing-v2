@@ -22,6 +22,94 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="AP Plumbing & Rooter: owner Angel Perez, phone (323) 239-7204" />
     <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Structured data: tells Google the business details (no street address: service-area business).
+         Keep in step with src/lib/business.js and the Google Business Profile. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Plumber",
+        "@id": "https://applumbingrooter.com/#business",
+        "name": "AP Plumbing & Rooter",
+        "description": "Licensed, owner-operated plumbing from Angel Perez serving Los Angeles and the San Gabriel Valley. Drain cleaning, camera inspections, water heaters, fixtures, leak and gas line repairs. 24/7 emergency service and free estimates. CA License No. 1087944.",
+        "url": "https://applumbingrooter.com/",
+        "telephone": "+1-323-239-7204",
+        "email": "applumbingrooter@gmail.com",
+        "image": "https://applumbingrooter.com/og-image.jpg",
+        "logo": "https://applumbingrooter.com/favicon.png",
+        "founder": {
+          "@type": "Person",
+          "name": "Angel Perez"
+        },
+        "address": {
+          "@type": "PostalAddress",
+          "addressRegion": "CA",
+          "addressCountry": "US"
+        },
+        "areaServed": [
+          {
+            "@type": "City",
+            "name": "Covina, CA"
+          },
+          {
+            "@type": "City",
+            "name": "Glendora, CA"
+          },
+          {
+            "@type": "City",
+            "name": "San Dimas, CA"
+          },
+          {
+            "@type": "City",
+            "name": "La Verne, CA"
+          },
+          {
+            "@type": "City",
+            "name": "Claremont, CA"
+          },
+          {
+            "@type": "City",
+            "name": "Pomona, CA"
+          },
+          {
+            "@type": "City",
+            "name": "Hacienda Heights, CA"
+          },
+          {
+            "@type": "City",
+            "name": "Monrovia, CA"
+          },
+          {
+            "@type": "City",
+            "name": "Duarte, CA"
+          },
+          {
+            "@type": "City",
+            "name": "Arcadia, CA"
+          }
+        ],
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
+            "opens": "00:00",
+            "closes": "23:59"
+          }
+        ],
+        "sameAs": [
+          "https://maps.google.com/?cid=6645535646177153923",
+          "https://www.instagram.com/applumbingrooter"
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"><!--app-html--></div>
