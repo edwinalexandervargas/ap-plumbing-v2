@@ -6,7 +6,8 @@ const TEMPLATE_ID = "template_qsuehiq";
 const PUBLIC_KEY = "SaFva8xJp92R7ij9N";
 
 export function formatPhone(raw) {
-  const v = raw.replace(/\D/g, "").slice(0, 10);
+  // US area codes never start with 1, so a leading 1 is the country code (+1): drop it
+  const v = raw.replace(/\D/g, "").replace(/^1/, "").slice(0, 10);
   if (v.length === 0) return "";
   if (v.length <= 3) return `(${v}`;
   if (v.length <= 6) return `(${v.slice(0, 3)}) ${v.slice(3)}`;
