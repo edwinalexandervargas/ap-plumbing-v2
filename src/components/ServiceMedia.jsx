@@ -69,7 +69,7 @@ export default function ServiceMedia({ title }) {
         )}
       </div>
       {items.length > 1 && (
-        <div className="flex gap-2">
+        <div className="grid grid-cols-6 gap-2">
           {items.map((item, i) => (
             <button
               key={item.alt}
@@ -77,7 +77,7 @@ export default function ServiceMedia({ title }) {
               onClick={() => setCurrent(i)}
               aria-label={`Show ${item.video ? "video" : "photo"}: ${item.alt}`}
               aria-pressed={i === current}
-              className={`relative h-14 w-14 overflow-hidden rounded-lg border-2 transition-opacity ${
+              className={`relative aspect-square overflow-hidden rounded-lg border-2 transition-opacity ${
                 i === current ? "border-brand-400" : "border-transparent opacity-60 hover:opacity-100"
               }`}
             >
