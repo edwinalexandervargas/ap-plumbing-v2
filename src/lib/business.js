@@ -19,6 +19,7 @@ export const business = {
   license: "1087944",
   serviceArea: "Los Angeles & San Gabriel Valley",
   serviceAreaShort: "LA & SGV",
+  payments: ["Credit cards", "Zelle", "Checks"],
   badges: ["Licensed & Insured", "24/7 Emergency", "Free Estimates"],
   // Same cities as Angel's Google Business Profile service area
   cities: [
