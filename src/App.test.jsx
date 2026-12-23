@@ -44,7 +44,7 @@ describe("whole page", () => {
   test("renders every section", async () => {
     render(<App />);
     expect(await screen.findByRole("heading", { level: 1 })).toHaveTextContent(/Your Local Plumber/);
-    for (const id of ["hero", "about", "services", "reviews", "contact"]) {
+    for (const id of ["hero", "about", "work", "services", "reviews", "contact"]) {
       expect(document.getElementById(id)).toBeInTheDocument();
     }
   });

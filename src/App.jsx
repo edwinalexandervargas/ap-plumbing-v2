@@ -1,6 +1,7 @@
 import Header from "./components/Header";
 import Hero from "./components/Hero";
 import About from "./components/About";
+import RecentWork from "./components/RecentWork";
 import Services from "./components/Services";
 import Reviews from "./components/Reviews";
 import Contact from "./components/Contact";
@@ -28,6 +29,7 @@ export default function App() {
       <main>
         <Hero average={rating.average} count={rating.count} source={rating.source} />
         <About />
+        <RecentWork />
         <Services />
         <Reviews reviewsApi={reviewsApi} googleApi={googleApi} isAdmin={auth.isAdmin} />
         <Contact />
