@@ -63,13 +63,17 @@ export default function Footer({ auth }) {
             </a>
           </div>
 
-          {/* Service area: one flowing line of cities */}
+          {/* Service area (one flowing line of cities) + payment methods */}
           <div className="sm:justify-self-end">
             <ColumnTitle>Service Area</ColumnTitle>
             <p className="mx-auto max-w-sm leading-relaxed sm:mx-0">
               {business.cities.join(" · ")}, and surrounding{" "}
               {business.serviceAreaShort} communities.
             </p>
+            <div className="mt-8">
+              <ColumnTitle>Payment Methods</ColumnTitle>
+              <p>{business.payments.join(" · ")}</p>
+            </div>
           </div>
         </div>
 
