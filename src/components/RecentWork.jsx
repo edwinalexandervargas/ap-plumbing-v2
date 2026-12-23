@@ -20,9 +20,7 @@ export default function RecentWork() {
             <li key={item.alt} className="w-[68%] shrink-0 snap-start sm:w-[36%] lg:w-auto">
               <figure>
                 <div className="relative aspect-[3/4] overflow-hidden rounded-2xl border border-white/10 bg-card">
-                  {/* Taller photos show whole, with a blurred copy filling the sides */}
-                  <img src={item.small ?? item.src} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full scale-110 object-cover opacity-50 blur-xl" />
-                  <img src={item.small ?? item.src} alt={item.alt} loading="lazy" decoding="async" className="relative h-full w-full object-contain" />
+                  <img src={item.small ?? item.src} alt={item.alt} loading="lazy" decoding="async" className="h-full w-full object-cover" />
                   {item.label && <PictureLabel label={item.label} />}
                 </div>
                 <figcaption className="mt-3 text-sm leading-snug font-semibold text-slate-200">{item.caption}</figcaption>

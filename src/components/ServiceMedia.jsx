@@ -70,12 +70,13 @@ function Gallery({ items, active }) {
 
   return (
     <div className="space-y-2">
-      {/* object-contain: always show the whole picture, never crop it */}
+      {/* Same shape as the pictures (3:4, or 4:3 when wide), so nothing is cropped and no empty bars show.
+          Short screens narrow the frame rather than squash it. */}
       <div
         ref={track}
         onScroll={onScroll}
-        className={`review-scrollbar-hidden flex max-h-[50svh] w-full snap-x snap-mandatory overflow-x-auto overflow-y-hidden overscroll-x-contain rounded-xl border border-white/10 bg-night md:max-h-[65vh] ${
-          items[0].wide ? "aspect-[4/3]" : "aspect-[3/4]"
+        className={`review-scrollbar-hidden mx-auto flex w-full snap-x snap-mandatory overflow-x-auto overflow-y-hidden overscroll-x-contain rounded-xl border border-white/10 bg-night md:mx-0 ${
+          items[0].wide ? "aspect-[4/3] max-w-[calc(65svh*4/3)]" : "aspect-[3/4] max-w-[calc(65svh*3/4)]"
         }`}
       >
         {items.map((item, i) => (
