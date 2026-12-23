@@ -34,9 +34,9 @@ describe("service photos", () => {
   it("swaps the large photo when a thumbnail is tapped", async () => {
     render(<Services />);
     await userEvent.click(rowButton("Water Heaters"));
-    await userEvent.click(screen.getByRole("button", { name: /Show photo: Bradford White/ }));
+    await userEvent.click(screen.getByRole("button", { name: /Show photo: Bradford White tank water heater in a closet/ }));
 
-    expect(screen.getByAltText(/Bradford White/)).toBeInTheDocument();
+    expect(screen.getByAltText(/Bradford White.*closet/)).toBeInTheDocument();
     expect(screen.queryByAltText(/Navien tankless/)).not.toBeInTheDocument();
   });
 
