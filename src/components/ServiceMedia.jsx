@@ -1,6 +1,6 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faPlay } from "@fortawesome/free-solid-svg-icons";
+import { faChevronLeft, faChevronRight, faPlay } from "@fortawesome/free-solid-svg-icons";
 import { serviceMedia } from "../lib/serviceMedia";
 
 function Photo({ item, sizes }) {
@@ -36,61 +36,113 @@ function BeforeAfter({ items }) {
   );
 }
 
-// Job photos and clips inside a service's details: one large, the rest as thumbnails to tap
-export default function ServiceMedia({ title }) {
-  const [current, setCurrent] = useState(0);
-  const items = serviceMedia[title];
-  if (!items) return null;
-  if (items[0].label) return <BeforeAfter items={items} />;
+function ArrowButton({ icon, label, ...props }) {
+  return (
+    <button
+      type="button"
+      aria-label={label}
+      className="flex h-11 w-16 items-center justify-center rounded-xl border border-white/10 bg-slate-800 text-white transition-colors hover:bg-slate-700 disabled:opacity-30"
+      {...props}
+    >
+      <FontAwesomeIcon icon={icon} />
+    </button>
+  );
+}
 
-  const shown = items[current];
+// One picture at a time. Phones swipe or use the arrows; desktop picks a thumbnail.
+function Gallery({ items, active }) {
+  const [current, setCurrent] = useState(0);
+  const track = useRef(null);
+
+  const show = (i) => {
+    setCurrent(i);
+    const el = track.current;
+    el.scrollLeft = i * el.clientWidth;
+  };
+  const onScroll = ({ currentTarget: el }) => {
+    if (el.clientWidth) setCurrent(Math.round(el.scrollLeft / el.clientWidth));
+  };
+
+  // Stop a clip once it's swiped away or its service is closed
+  useEffect(() => {
+    track.current.querySelectorAll("video").forEach((video) => {
+      if (!active || Number(video.dataset.index) !== current) video.pause();
+    });
+  }, [active, current]);
+
   return (
     <div className="space-y-2">
       {/* object-contain: always show the whole picture, never crop it */}
       <div
-        className={`max-h-[65vh] w-full overflow-hidden rounded-xl border border-white/10 bg-night ${
+        ref={track}
+        onScroll={onScroll}
+        className={`review-scrollbar-hidden flex max-h-[50svh] w-full snap-x snap-mandatory overflow-x-auto overflow-y-hidden overscroll-x-contain rounded-xl border border-white/10 bg-night md:max-h-[65vh] ${
           items[0].wide ? "aspect-[4/3]" : "aspect-[3/4]"
         }`}
       >
-        {shown.video ? (
-          <video
-            key={shown.video}
-            src={shown.video}
-            poster={shown.poster}
-            aria-label={shown.alt}
-            controls
-            muted
-            playsInline
-            preload="none"
-            className="h-full w-full object-contain"
-          />
-        ) : (
-          <Photo key={shown.src} item={shown} sizes="(min-width: 768px) 400px, 90vw" />
-        )}
+        {items.map((item, i) => (
+          <div key={item.alt} inert={i !== current} className="h-full w-full shrink-0 snap-center snap-always">
+            {/* Only this picture and its neighbors download */}
+            {Math.abs(i - current) <= 1 &&
+              (item.video ? (
+                <video
+                  src={item.video}
+                  poster={item.poster}
+                  data-index={i}
+                  aria-label={item.alt}
+                  controls
+                  muted
+                  playsInline
+                  preload="none"
+                  className="h-full w-full object-contain"
+                />
+              ) : (
+                <Photo item={item} sizes="(min-width: 768px) 400px, 80vw" />
+              ))}
+          </div>
+        ))}
       </div>
+
       {items.length > 1 && (
-        <div className="grid grid-cols-6 gap-2">
-          {items.map((item, i) => (
-            <button
-              key={item.alt}
-              type="button"
-              onClick={() => setCurrent(i)}
-              aria-label={`Show ${item.video ? "video" : "photo"}: ${item.alt}`}
-              aria-pressed={i === current}
-              className={`relative aspect-square overflow-hidden rounded-lg border-2 transition-opacity ${
-                i === current ? "border-brand-400" : "border-transparent opacity-60 hover:opacity-100"
-              }`}
-            >
-              <img src={item.poster ?? item.small ?? item.src} alt="" className="h-full w-full object-cover" />
-              {item.video && (
-                <span className="absolute inset-0 flex items-center justify-center bg-ink/40 text-sm text-white">
-                  <FontAwesomeIcon icon={faPlay} />
-                </span>
-              )}
-            </button>
-          ))}
-        </div>
+        <>
+          <div className="flex items-center justify-between md:hidden">
+            <ArrowButton icon={faChevronLeft} label="Previous picture" disabled={current === 0} onClick={() => show(current - 1)} />
+            <p aria-live="polite" className="text-sm font-semibold text-slate-300">
+              {current + 1} of {items.length}
+            </p>
+            <ArrowButton icon={faChevronRight} label="Next picture" disabled={current === items.length - 1} onClick={() => show(current + 1)} />
+          </div>
+
+          <div className="hidden grid-cols-6 gap-2 md:grid">
+            {items.map((item, i) => (
+              <button
+                key={item.alt}
+                type="button"
+                onClick={() => show(i)}
+                aria-label={`Show ${item.video ? "video" : "photo"}: ${item.alt}`}
+                aria-pressed={i === current}
+                className={`relative aspect-square overflow-hidden rounded-lg border-2 transition-opacity ${
+                  i === current ? "border-brand-400" : "border-transparent opacity-60 hover:opacity-100"
+                }`}
+              >
+                <img loading="lazy" src={item.poster ?? item.small ?? item.src} alt="" className="h-full w-full object-cover" />
+                {item.video && (
+                  <span className="absolute inset-0 flex items-center justify-center bg-ink/40 text-sm text-white">
+                    <FontAwesomeIcon icon={faPlay} />
+                  </span>
+                )}
+              </button>
+            ))}
+          </div>
+        </>
       )}
     </div>
   );
+}
+
+// Job photos and clips inside a service's details. active: false while a phone row is closed
+export default function ServiceMedia({ title, active = true }) {
+  const items = serviceMedia[title];
+  if (!items) return null;
+  return items[0].label ? <BeforeAfter items={items} /> : <Gallery items={items} active={active} />;
 }

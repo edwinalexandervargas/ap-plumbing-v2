@@ -31,13 +31,33 @@ describe("service photos", () => {
     expect(screen.getByAltText(/Navien tankless/)).toBeInTheDocument();
   });
 
-  it("swaps the large photo when a thumbnail is tapped", async () => {
+  it("moves through the pictures with the arrows on phones", async () => {
     render(<Services />);
     await userEvent.click(rowButton("Water Heaters"));
-    await userEvent.click(screen.getByRole("button", { name: /Show photo: Bradford White tank water heater in a closet/ }));
+    expect(screen.getByText("1 of 4")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Previous picture" })).toBeDisabled();
 
-    expect(screen.getByAltText(/Bradford White.*closet/)).toBeInTheDocument();
-    expect(screen.queryByAltText(/Navien tankless/)).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: "Next picture" }));
+    expect(screen.getByText("2 of 4")).toBeInTheDocument();
+  });
+
+  it("downloads only the current picture and its neighbors", async () => {
+    render(<Services />);
+    await userEvent.click(rowButton("Water Heaters"));
+
+    expect(screen.getByAltText(/in a closet/)).toBeInTheDocument();
+    expect(screen.queryByAltText(/Noritz/)).not.toBeInTheDocument();
+  });
+
+  it("jumps to a picture from its thumbnail", async () => {
+    asDesktop();
+    render(<Services />);
+    await userEvent.click(rowButton("Water Heaters"));
+    const thumbnail = screen.getByRole("button", { name: /Show photo: Noritz/ });
+    await userEvent.click(thumbnail);
+
+    expect(thumbnail).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByAltText(/Noritz/)).toBeInTheDocument();
   });
 
   it("shows the drain repair before and after together in the desktop popup", async () => {

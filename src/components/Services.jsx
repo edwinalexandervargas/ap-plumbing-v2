@@ -52,7 +52,7 @@ function MobileDetails({ service, open, onQuote }) {
       <div className="overflow-hidden">
         <div className="space-y-4 border-t border-white/[0.06] px-4 pt-3 pb-4">
           <p className="text-sm leading-relaxed text-slate-300">{service.description}</p>
-          {opened && <ServiceMedia title={service.title} />}
+          {opened && <ServiceMedia title={service.title} active={open} />}
           <div className="flex gap-2">
             <a
               href={business.phoneHref}
@@ -91,9 +91,13 @@ export default function Services() {
   const isDesktop = useIsDesktop();
 
   // Desktop opens the popup; phones expand the row in place (only one open at a time)
-  const choose = (s) => {
-    if (isDesktop) setSelected(s);
-    else setOpenTitle((t) => (t === s.title ? null : s.title));
+  const choose = (s, card) => {
+    if (isDesktop) return setSelected(s);
+    setOpenTitle((t) => (t === s.title ? null : s.title));
+    // Closing a taller row above can push this one off the top, so bring it back once they've settled
+    setTimeout(() => {
+      if (card.getBoundingClientRect().top < 0) card.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 350);
   };
   const rowProps = (s) =>
     isDesktop
@@ -119,11 +123,11 @@ export default function Services() {
           {regular.map((s) => (
             <div
               key={s.title}
-              className="service-card group flex flex-col rounded-2xl border border-white/[0.08] bg-card shadow-lg"
+              className="service-card group flex scroll-mt-24 flex-col rounded-2xl border border-white/[0.08] bg-card shadow-lg"
             >
               <button
                 type="button"
-                onClick={() => choose(s)}
+                onClick={(e) => choose(s, e.currentTarget.parentElement)}
                 {...rowProps(s)}
                 className="flex w-full items-center gap-4 p-4 text-left md:h-full md:flex-col md:items-stretch md:justify-between md:gap-0 md:p-7"
               >
@@ -150,10 +154,10 @@ export default function Services() {
           ))}
 
           {featured && (
-            <div className="service-card group flex flex-col rounded-2xl border border-white/[0.08] bg-card shadow-lg md:col-span-2 lg:col-span-3 2xl:col-span-2">
+            <div className="service-card group flex scroll-mt-24 flex-col rounded-2xl border border-white/[0.08] bg-card shadow-lg md:col-span-2 lg:col-span-3 2xl:col-span-2">
               <button
                 type="button"
-                onClick={() => choose(featured)}
+                onClick={(e) => choose(featured, e.currentTarget.parentElement)}
                 {...rowProps(featured)}
                 className="flex w-full items-center gap-4 p-4 text-left md:h-full md:gap-5 md:p-7"
               >
