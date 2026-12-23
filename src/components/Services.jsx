@@ -2,6 +2,8 @@ import { useEffect, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faWrench, faChevronRight, faPhone, faXmark } from "@fortawesome/free-solid-svg-icons";
 import { business, services } from "../lib/business";
+import { serviceMedia } from "../lib/serviceMedia";
+import ServiceMedia from "./ServiceMedia";
 
 const tones = {
   brand: "bg-brand-900/60 border-brand-500/30 text-brand-400 group-hover:bg-brand-600",
@@ -35,6 +37,10 @@ const panelId = (service) =>
 
 // Phones only: the details that open under a service row (accordion)
 function MobileDetails({ service, open, onQuote }) {
+  // Photos load the first time a row opens, then stay so closing still animates
+  const [opened, setOpened] = useState(open);
+  if (open && !opened) setOpened(true);
+
   return (
     <div
       id={panelId(service)}
@@ -46,6 +52,7 @@ function MobileDetails({ service, open, onQuote }) {
       <div className="overflow-hidden">
         <div className="space-y-4 border-t border-white/[0.06] px-4 pt-3 pb-4">
           <p className="text-sm leading-relaxed text-slate-300">{service.description}</p>
+          {opened && <ServiceMedia title={service.title} />}
           <div className="flex gap-2">
             <a
               href={business.phoneHref}
@@ -94,6 +101,7 @@ export default function Services() {
       : { "aria-expanded": openTitle === s.title, "aria-controls": panelId(s) };
   const regular = services.filter((s) => !s.featured);
   const featured = services.find((s) => s.featured);
+  const selectedHasMedia = Boolean(selected && serviceMedia[selected.title]);
 
   return (
     <section id="services" className="border-b border-white/[0.08] bg-night py-14 sm:py-20">
@@ -178,20 +186,25 @@ export default function Services() {
 
       {selected && (
         <div onClick={() => setSelected(null)} className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-md">
-          <div onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={selected.title} className="relative w-full max-w-lg rounded-3xl border border-white/10 bg-card p-7 text-slate-200 shadow-2xl sm:p-8">
+          <div onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={selected.title} className={`relative max-h-full w-full overflow-y-auto rounded-3xl border border-white/10 bg-card p-7 text-slate-200 shadow-2xl sm:p-8 ${selectedHasMedia ? "max-w-4xl" : "max-w-lg"}`}>
             <button onClick={() => setSelected(null)} aria-label="Close details" className="absolute top-5 right-5 flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-sm text-slate-400 hover:text-white">
               <FontAwesomeIcon icon={faXmark} />
             </button>
-            <div className="mb-5"><IconTile service={selected} size="h-16 w-16 text-3xl" /></div>
-            <h3 className="mb-2 font-display text-2xl font-extrabold text-white">{selected.title}</h3>
-            <p className="mb-6 text-sm leading-relaxed text-slate-300">{selected.description}</p>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <a href={business.phoneHref} className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-brand-400/30 bg-brand-600 px-4 py-3.5 text-sm font-bold text-white shadow-lg shadow-brand-600/30 hover:bg-brand-500">
-                <FontAwesomeIcon icon={faPhone} /> Call for Service
-              </a>
-              <a href="#contact" onClick={() => setSelected(null)} className="flex-1 rounded-xl border border-white/10 bg-slate-800 px-4 py-3.5 text-center text-sm font-bold text-white hover:bg-slate-700">
-                Request Quote
-              </a>
+            <div className={selectedHasMedia ? "grid grid-cols-2 items-center gap-8" : ""}>
+              {selectedHasMedia && <ServiceMedia key={selected.title} title={selected.title} />}
+              <div>
+                <div className="mb-5"><IconTile service={selected} size="h-16 w-16 text-3xl" /></div>
+                <h3 className="mb-2 font-display text-2xl font-extrabold text-white">{selected.title}</h3>
+                <p className="mb-6 text-sm leading-relaxed text-slate-300">{selected.description}</p>
+                <div className={`flex flex-col gap-3 ${selectedHasMedia ? "lg:flex-row" : "sm:flex-row"}`}>
+                  <a href={business.phoneHref} className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-brand-400/30 bg-brand-600 px-4 py-3.5 text-sm font-bold text-white shadow-lg shadow-brand-600/30 hover:bg-brand-500">
+                    <FontAwesomeIcon icon={faPhone} /> Call for Service
+                  </a>
+                  <a href="#contact" onClick={() => setSelected(null)} className="flex-1 rounded-xl border border-white/10 bg-slate-800 px-4 py-3.5 text-center text-sm font-bold text-white hover:bg-slate-700">
+                    Request Quote
+                  </a>
+                </div>
+              </div>
             </div>
           </div>
         </div>
