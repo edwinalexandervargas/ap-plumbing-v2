@@ -31,14 +31,22 @@ describe("service photos", () => {
     expect(screen.getByAltText(/Navien tankless/)).toBeInTheDocument();
   });
 
+  it("gives every picture a caption and a description", () => {
+    for (const item of Object.values(serviceMedia).flat()) {
+      expect(item.caption).toBeTruthy();
+      expect(item.alt).toBeTruthy();
+    }
+  });
+
   it("moves through the pictures with the arrows on phones", async () => {
     render(<Services />);
     await userEvent.click(rowButton("Water Heaters"));
-    expect(screen.getByText("1 of 4")).toBeInTheDocument();
+    expect(screen.getByText("1 of 3")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Previous picture" })).toBeDisabled();
 
     await userEvent.click(screen.getByRole("button", { name: "Next picture" }));
-    expect(screen.getByText("2 of 4")).toBeInTheDocument();
+    expect(screen.getByText("2 of 3")).toBeInTheDocument();
+    expect(screen.getByText(/Bradford White tank, strapped/)).toBeInTheDocument();
   });
 
   it("downloads only the current picture and its neighbors", async () => {

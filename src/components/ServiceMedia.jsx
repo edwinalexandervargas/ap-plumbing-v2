@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faChevronLeft, faChevronRight, faPlay } from "@fortawesome/free-solid-svg-icons";
 import { serviceMedia } from "../lib/serviceMedia";
+import PictureLabel from "./PictureLabel";
 
 function Photo({ item, sizes }) {
   return (
@@ -21,15 +22,12 @@ function BeforeAfter({ items }) {
   return (
     <div className="grid grid-cols-2 gap-2">
       {items.map((item) => (
-        <figure key={item.label} className="relative aspect-[3/4] overflow-hidden rounded-xl border border-white/10 bg-night">
-          <Photo item={item} sizes="(min-width: 768px) 220px, 45vw" />
-          <figcaption
-            className={`absolute top-2 left-2 rounded-full px-2.5 py-1 text-[11px] font-bold text-white uppercase ${
-              item.label === "After" ? "bg-brand-600" : "bg-ink/85"
-            }`}
-          >
-            {item.label}
-          </figcaption>
+        <figure key={item.label}>
+          <div className="relative aspect-[3/4] overflow-hidden rounded-xl border border-white/10 bg-night">
+            <Photo item={item} sizes="(min-width: 768px) 220px, 45vw" />
+            <PictureLabel label={item.label} />
+          </div>
+          <figcaption className="mt-2 text-sm leading-snug text-slate-300">{item.caption}</figcaption>
         </figure>
       ))}
     </div>
@@ -102,6 +100,8 @@ function Gallery({ items, active }) {
           </div>
         ))}
       </div>
+
+      <p className="text-sm leading-snug text-slate-300">{items[current].caption}</p>
 
       {items.length > 1 && (
         <>
