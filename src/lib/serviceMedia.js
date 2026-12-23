@@ -28,6 +28,7 @@ import waterMonitorPoster from "../assets/services/water-monitor-poster.webp";
 
 // Photos and clips from Angel's jobs, by service title. The first one shows first.
 // photo: src (+ small, a 600px copy for phones) | clip: video + poster | label: badge on a before/after pair
+// wide: on the first item when the service's pictures are landscape
 // A service with nothing here simply shows no photos.
 export const serviceMedia = {
   "Drain Cleaning": [
@@ -35,7 +36,7 @@ export const serviceMedia = {
     { src: drainRoots, small: drainRoots600, alt: "Tree roots cleared from a clogged drain line" },
   ],
   "Camera Inspections": [
-    { src: cameraRoots, alt: "Sewer camera view of tree roots blocking a pipe" },
+    { src: cameraRoots, wide: true, alt: "Sewer camera view of tree roots blocking a pipe" },
     { video: cameraPipe, poster: cameraPipePoster, alt: "Sewer camera moving through a pipe with heavy buildup" },
   ],
   "Water Heaters": [
