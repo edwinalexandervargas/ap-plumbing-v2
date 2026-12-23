@@ -3,15 +3,15 @@ import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faPlay } from "@fortawesome/free-solid-svg-icons";
 import { serviceMedia } from "../lib/serviceMedia";
 
-function Photo({ item, sizes, className = "" }) {
+function Photo({ item, sizes }) {
   return (
     <img
       src={item.src}
-      srcSet={item.small ? `${item.small} 600w, ${item.src} 1000w` : undefined}
+      srcSet={item.small ? `${item.small} 600w, ${item.src} 900w` : undefined}
       sizes={item.small ? sizes : undefined}
       alt={item.alt}
       decoding="async"
-      className={`h-full w-full object-cover ${className}`}
+      className="h-full w-full object-contain"
     />
   );
 }
@@ -46,7 +46,12 @@ export default function ServiceMedia({ title }) {
   const shown = items[current];
   return (
     <div className="space-y-2">
-      <div className="aspect-square overflow-hidden rounded-xl border border-white/10 bg-night">
+      {/* object-contain: always show the whole picture, never crop it */}
+      <div
+        className={`max-h-[65vh] w-full overflow-hidden rounded-xl border border-white/10 bg-night ${
+          items[0].wide ? "aspect-[4/3]" : "aspect-[3/4]"
+        }`}
+      >
         {shown.video ? (
           <video
             key={shown.video}
