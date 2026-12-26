@@ -90,8 +90,9 @@ export default function Contact() {
   }
 
   return (
-    <section id="contact" className="bg-night py-14 text-white sm:py-20">
-      <div className="site-container">
+    <section id="contact" className="relative overflow-hidden bg-night py-14 text-white sm:py-20">
+      <div className="pointer-events-none absolute inset-0 [background-size:24px_24px] bg-[radial-gradient(#38bdf8_1px,transparent_1px)] opacity-15" />
+      <div className="site-container relative z-10">
         <div className="mx-auto max-w-2xl">
           <div className="mb-8 space-y-4 text-center">
             <h2 className="font-display text-3xl font-extrabold text-white sm:text-4xl">

@@ -5,7 +5,7 @@ import { business } from "../lib/business";
 
 export default function Hero({ average, count, source = "site" }) {
   return (
-    <section id="hero" className="bg-night pt-12 pb-12 sm:pt-16 sm:pb-16 lg:pt-24 lg:pb-20">
+    <section id="hero" className="hero-mesh pt-12 pb-12 sm:pt-16 sm:pb-16 lg:pt-24 lg:pb-20">
       <div className="site-container max-w-5xl space-y-6 text-center sm:space-y-8 2xl:max-w-6xl">
         <div className="space-y-4">
           <h1 className="font-display text-4xl leading-[1.12] font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl 2xl:text-7xl">
