@@ -169,7 +169,7 @@ export default function Reviews({ reviewsApi, googleApi, isAdmin }) {
         </h2>
 
         {(count > 0 || (google.enabled && google.count > 0)) && (
-          <div className="mb-10 flex flex-wrap items-center justify-center gap-10 text-sm text-slate-400">
+          <div className="mb-10 flex flex-wrap items-center justify-center gap-x-10 gap-y-3 text-sm text-slate-400">
             {google.enabled && google.count > 0 && (
               <a
                 href={google.mapsUrl}
