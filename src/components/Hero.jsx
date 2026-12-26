@@ -27,7 +27,7 @@ export default function Hero({ average, count, source = "site" }) {
           </a>
           <a
             href="#contact"
-            className="inline-flex w-full items-center justify-center rounded-xl border border-white/20 px-8 py-4 text-lg font-extrabold text-white transition-colors hover:bg-white/10 sm:w-auto"
+            className="inline-flex w-full items-center justify-center rounded-xl bg-accent-500 px-8 py-4 text-lg font-extrabold text-ink transition-colors hover:bg-accent-600 sm:w-auto"
           >
             Get a Free Quote
           </a>
@@ -43,10 +43,11 @@ export default function Hero({ average, count, source = "site" }) {
               {average} from {count} {source === "google" ? "Google" : "customer"} review{count === 1 ? "" : "s"}
             </a>
           )}
-          <ul className="flex flex-wrap justify-center gap-x-8 gap-y-1 text-sm font-semibold text-slate-400">
+          <ul className="flex flex-wrap justify-center gap-x-8 gap-y-1 text-sm font-bold text-white">
             {business.badges.map((b) => (
               <li key={b}>{b}</li>
             ))}
+            <li>CA Lic. No. {business.license}</li>
           </ul>
         </div>
       </div>

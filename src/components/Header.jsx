@@ -89,7 +89,7 @@ export default function Header() {
             </a>
             <a
               href="#contact"
-              className="hidden text-sm font-bold text-white transition-colors hover:text-brand-400 xl:inline"
+              className="hidden h-11 items-center rounded-xl bg-accent-500 px-4 text-sm font-bold text-ink transition-colors hover:bg-accent-600 xl:inline-flex"
             >
               Get a Free Quote
             </a>
@@ -137,7 +137,7 @@ export default function Header() {
             <a
               href="#contact"
               onClick={(e) => goTo(e, "#contact")}
-              className="flex-1 rounded-xl border border-white/20 py-2.5 text-center text-sm font-bold text-white transition-colors hover:bg-white/10"
+              className="flex-1 rounded-xl bg-accent-500 py-2.5 text-center text-sm font-bold text-ink transition-colors hover:bg-accent-600"
             >
               Get a Free Quote
             </a>

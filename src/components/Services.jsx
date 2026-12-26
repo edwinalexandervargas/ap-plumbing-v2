@@ -5,6 +5,20 @@ import { business, services } from "../lib/business";
 import { serviceMedia } from "../lib/serviceMedia";
 import ServiceMedia from "./ServiceMedia";
 
+const tones = {
+  brand: "bg-brand-900/60 text-brand-400",
+  amber: "bg-amber-500/15 text-amber-400",
+  red: "bg-red-500/15 text-red-400",
+};
+
+function IconTile({ service, size = "h-11 w-11 text-lg md:h-14 md:w-14 md:text-2xl" }) {
+  return (
+    <div aria-hidden="true" className={`flex shrink-0 items-center justify-center rounded-2xl ${size} ${tones[service.tone]}`}>
+      <FontAwesomeIcon icon={service.icon} />
+    </div>
+  );
+}
+
 // true on screens 768px and wider (Tailwind's md); false while prerendering
 function useIsDesktop() {
   const [isDesktop, setIsDesktop] = useState(false);
@@ -111,6 +125,7 @@ export default function Services() {
                 {...rowProps(s)}
                 className="flex w-full items-center gap-4 p-4 text-left md:h-full md:items-start md:p-6"
               >
+                <IconTile service={s} />
                 <div className="min-w-0 flex-1">
                   <h3 className="font-display text-base font-bold text-white md:text-xl">{s.title}</h3>
                   <p className="mt-2 hidden text-sm leading-relaxed text-slate-400 md:block">{s.description}</p>
@@ -132,6 +147,7 @@ export default function Services() {
             <div className={selectedHasMedia ? "grid grid-cols-2 items-center gap-8" : ""}>
               {selectedHasMedia && <ServiceMedia key={selected.title} title={selected.title} />}
               <div>
+                <div className="mb-5"><IconTile service={selected} size="h-16 w-16 text-3xl" /></div>
                 <h3 className="mb-2 pr-12 font-display text-2xl font-extrabold text-white">{selected.title}</h3>
                 <p className="mb-6 text-sm leading-relaxed text-slate-300">{selected.description}</p>
                 <div className={`flex flex-col gap-3 ${selectedHasMedia ? "lg:flex-row" : "sm:flex-row"}`}>
