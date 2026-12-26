@@ -67,17 +67,16 @@ describe("whole page", () => {
     expect(window.location.href).toBe(startUrl);
   });
 
-  test("the hero and header use Google's rating when Angel has Google reviews", async () => {
+  test("the hero uses Google's rating when Angel has Google reviews", async () => {
     siteReviews = [{ name: "Nick Castro", rating: 4, comment: "Good", date: "2026-10-01" }];
     googleResponds({ enabled: true, rating: 4.9, count: 12, reviews: [] });
     render(<App />);
 
     const heroLine = await screen.findByText(/from 12 Google reviews/);
     expect(heroLine).toHaveTextContent("4.9 from 12 Google reviews");
-    expect(screen.getAllByText("4.9 ★").length).toBeGreaterThan(0); // header Reviews badge
   });
 
-  test("without Google, they fall back to the website's reviews", async () => {
+  test("without Google, it falls back to the website's reviews", async () => {
     siteReviews = [
       { name: "Nick Castro", rating: 5, comment: "Great", date: "2026-10-01" },
       { name: "Ann Lee", rating: 4, comment: "Good", date: "2026-09-01" },

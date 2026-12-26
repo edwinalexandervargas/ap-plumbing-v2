@@ -86,6 +86,6 @@ describe("service photos", () => {
 
     const popup = screen.getByRole("dialog", { name: "Gas Repairs" });
     expect(popup.querySelector("img, video")).toBeNull();
-    expect(within(popup).getByRole("link", { name: /Call for Service/ })).toBeInTheDocument();
+    expect(within(popup).getByRole("link", { name: /Call Angel/ })).toBeInTheDocument();
   });
 });

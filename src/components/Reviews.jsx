@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faStar,
   faPenToSquare,
   faTrash,
   faArrowUpRightFromSquare,
@@ -9,13 +8,6 @@ import {
 import { faGoogle } from "@fortawesome/free-brands-svg-icons";
 import Stars from "./Stars";
 
-const avatarTones = [
-  "bg-brand-900/80 border-brand-500/40 text-brand-300",
-  "bg-sky-900/80 border-sky-500/40 text-sky-300",
-  "bg-emerald-900/80 border-emerald-500/40 text-emerald-300",
-  "bg-purple-900/80 border-purple-500/40 text-purple-300",
-  "bg-amber-900/80 border-amber-500/40 text-amber-300",
-];
 const REVIEWS_PER_BATCH = 3;
 
 const initials = (name) =>
@@ -25,15 +17,6 @@ const initials = (name) =>
     .join("")
     .slice(0, 2)
     .toUpperCase();
-
-function GoogleBadge() {
-  return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/5 py-1 pr-2.5 pl-2 text-[11px] font-semibold text-slate-200 transition-colors hover:border-white/25 hover:bg-white/10">
-      <FontAwesomeIcon icon={faGoogle} className="text-[12px] text-[#4285F4]" aria-hidden="true" />
-      Google
-    </span>
-  );
-}
 
 function formatDate(iso) {
   if (!iso) return "";
@@ -50,10 +33,7 @@ function formatDate(iso) {
 export default function Reviews({ reviewsApi, googleApi, isAdmin }) {
   const {
     reviews,
-    filtered,
     loading,
-    filter,
-    setFilter,
     average,
     count,
     addReview,
@@ -72,10 +52,8 @@ export default function Reviews({ reviewsApi, googleApi, isAdmin }) {
   const deleteDialogRef = useRef(null);
   const [visibleReviewCount, setVisibleReviewCount] =
     useState(REVIEWS_PER_BATCH);
-  const [source, setSource] = useState("all"); // all | google | site
   const [showForm, setShowForm] = useState(false); // review form stays collapsed until asked for
   const google = googleApi ?? { enabled: false, reviews: [] };
-  const hasGoogleReviews = google.enabled && google.reviews.length > 0;
 
   const openForm = () => {
     setShowForm(true);
@@ -98,36 +76,10 @@ export default function Reviews({ reviewsApi, googleApi, isAdmin }) {
     }, 0);
   };
 
-  // In-house (Firestore) reviews + Google reviews, tagged by source
-  const siteItems = filtered.map((r) => ({ ...r, source: "site" }));
-  const googleItems = google.reviews.filter(
-    (r) => filter === 0 || r.rating === filter,
-  );
-  const combined =
-    source === "google"
-      ? googleItems
-      : source === "site"
-        ? siteItems
-        : [...googleItems, ...siteItems]; // Google reviews lead; each list keeps its own order
+  // Google reviews lead, then the website's; each list keeps its own order
+  const combined = [...google.reviews, ...reviews.map((r) => ({ ...r, source: "site" }))];
   const visibleReviews = combined.slice(0, visibleReviewCount);
 
-  const googleCount = google.enabled ? (google.count ?? 0) : 0;
-  const totalReviews = count + googleCount;
-  const reviewSources =
-    googleCount > 0 && count > 0
-      ? "on Google and our site"
-      : googleCount > 0
-        ? "on Google"
-        : "";
-
-  const countFor = (stars) =>
-    [...reviews, ...google.reviews].filter((r) => r.rating === stars).length;
-  // only offer star filters when there's more than one rating to filter by
-  const ratingLevels = [5, 4, 3, 2, 1].filter((s) => countFor(s) > 0);
-  const pickSource = (value) => {
-    setSource(value);
-    setVisibleReviewCount(REVIEWS_PER_BATCH);
-  };
   const update = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
   const submit = async (e) => {
@@ -203,141 +155,55 @@ export default function Reviews({ reviewsApi, googleApi, isAdmin }) {
     };
   }, [reviewToDelete]);
 
-  const chip = (active) =>
-    `rounded-full border px-4 py-2 text-xs font-bold transition-all sm:text-sm ${
-      active
-        ? "border-brand-500 bg-brand-600 text-white shadow-md"
-        : "border-white/10 bg-card text-slate-300 hover:border-brand-400"
-    }`;
-
   return (
     <section
       id="reviews"
-      className="border-b border-white/[0.08] bg-surface py-14 sm:py-20"
+      className="bg-surface py-14 sm:py-20"
     >
       <div className="site-container">
-        <div className="mx-auto mb-10 max-w-3xl space-y-3 text-center">
-          <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-500/25 bg-amber-500/10 px-3 py-1 text-xs font-bold tracking-widest text-amber-400 uppercase">
-            <FontAwesomeIcon icon={faStar} /> Customer Reviews
-          </span>
-          <h2
-            tabIndex={-1}
-            className="font-display text-3xl font-extrabold text-white sm:text-4xl"
-          >
-            What Our Neighbors Say
-          </h2>
-          <p className="text-base text-slate-400 sm:text-lg">
-            Real reviews from homeowners across Los Angeles and the San Gabriel
-            Valley.
-          </p>
-        </div>
+        <h2
+          tabIndex={-1}
+          className="mb-6 text-center font-display text-3xl font-extrabold text-white sm:text-4xl"
+        >
+          Customer reviews
+        </h2>
 
-        {(count > 0 || google.enabled) && (
-          <div className="mb-10 flex flex-col items-center justify-center gap-8 rounded-3xl border border-white/[0.08] bg-card p-5 shadow-xl sm:mx-auto sm:w-fit sm:flex-row sm:px-10 sm:py-6">
-            <div className="flex flex-wrap items-center justify-center gap-5 text-center sm:justify-start sm:text-left">
-              {google.enabled && google.count > 0 && (
-                <a
-                  href={google.mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex min-w-[90px] flex-col items-center rounded-2xl border border-white/10 bg-raised p-4 transition-colors hover:border-brand-400"
-                >
-                  <span className="font-display text-4xl leading-none font-extrabold text-white">
-                    {google.rating?.toFixed(1)}
-                  </span>
-                  <Stars
-                    rating={Math.round(google.rating)}
-                    className="mt-1 text-xs"
-                  />
-                  <span className="mt-1 text-[10px] font-medium text-slate-400">
-                    {google.count} on Google
-                  </span>
-                </a>
-              )}
-              {count > 0 && (
-                <div className="flex min-w-[90px] flex-col items-center rounded-2xl border border-white/10 bg-raised p-4">
-                  <span className="font-display text-4xl leading-none font-extrabold text-white">
-                    {average}
-                  </span>
-                  <Stars
-                    rating={Math.round(average)}
-                    className="mt-1 text-xs"
-                  />
-                  <span className="mt-1 text-[10px] font-medium text-slate-400">
-                    {count} on our site
-                  </span>
-                </div>
-              )}
-              <div>
-                <h3 className="text-lg font-bold text-white">
-                  Trusted by local homeowners
-                </h3>
-                <p className="text-sm text-slate-400">
-                  {totalReviews} customer review{totalReviews === 1 ? "" : "s"}
-                  {reviewSources ? ` ${reviewSources}` : ""}.
-                </p>
+        {(count > 0 || (google.enabled && google.count > 0)) && (
+          <div className="mb-10 flex flex-wrap items-center justify-center gap-10 text-sm text-slate-400">
+            {google.enabled && google.count > 0 && (
+              <a
+                href={google.mapsUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-2 underline underline-offset-4 transition-colors hover:text-white"
+              >
+                <span className="font-display text-2xl font-extrabold text-white">
+                  {google.rating?.toFixed(1)}
+                </span>
+                <span>{google.count} on Google</span>
+              </a>
+            )}
+            {count > 0 && (
+              <div className="flex items-center gap-2">
+                <span className="font-display text-2xl font-extrabold text-white">{average}</span>
+                <span>{count} on our site</span>
               </div>
-            </div>
+            )}
           </div>
-        )}
-
-        {hasGoogleReviews && (
-          <div className="mb-4 flex justify-center gap-2">
-            {[
-              ["all", "All"],
-              ["google", "Google"],
-              ["site", "Our Website"],
-            ].map(([value, label]) => (
-              <button
-                key={value}
-                onClick={() => pickSource(value)}
-                className={chip(source === value)}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-        )}
-
-        {ratingLevels.length > 1 && (
-        <div className="mb-10 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
-          <button
-            onClick={() => {
-              setFilter(0);
-              setVisibleReviewCount(REVIEWS_PER_BATCH);
-            }}
-            className={chip(filter === 0)}
-          >
-            All Reviews ({count + google.reviews.length})
-          </button>
-          {ratingLevels.map((s) => (
-              <button
-                key={s}
-                onClick={() => {
-                  setFilter(s);
-                  setVisibleReviewCount(REVIEWS_PER_BATCH);
-                }}
-                className={`${chip(filter === s)} flex items-center gap-1.5`}
-              >
-                {s} Stars{" "}
-                <span className="text-amber-400">{"★".repeat(s)}</span>
-              </button>
-            ))}
-        </div>
         )}
 
         {loading ? (
           <p className="text-center text-slate-400">Loading reviews…</p>
         ) : combined.length === 0 ? (
           <p className="text-center text-slate-400">
-            No reviews yet — be the first!
+            No reviews yet.
           </p>
         ) : (
           <div className="review-scrollbar-hidden -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-3 sm:-mx-6 sm:px-6 md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0 lg:grid-cols-3">
-            {visibleReviews.map((r, i) => (
+            {visibleReviews.map((r) => (
               <article
                 key={r.id}
-                className="flex w-[88%] shrink-0 snap-start flex-col justify-between rounded-2xl border border-white/[0.08] bg-card p-6 shadow-lg md:w-auto md:shrink"
+                className="flex w-[88%] shrink-0 snap-start flex-col justify-between rounded-2xl bg-card p-6 md:w-auto md:shrink"
               >
                 <div>
                   <div className="mb-3 flex items-center justify-between">
@@ -349,22 +215,22 @@ export default function Reviews({ reviewsApi, googleApi, isAdmin }) {
                     </span>
                   </div>
                   {r.comment && (
-                    <p className="mb-4 text-sm leading-relaxed text-slate-300 italic">
+                    <p className="mb-4 text-sm leading-relaxed text-slate-300">
                       "{r.comment}"
                     </p>
                   )}
                 </div>
-                <div className="flex items-center gap-3 border-t border-white/[0.06] pt-3">
+                <div className="flex items-center gap-3 pt-3">
                   {r.photo ? (
                     <img
                       src={r.photo}
                       alt=""
                       referrerPolicy="no-referrer"
-                      className="h-9 w-9 rounded-full border border-white/10"
+                      className="h-9 w-9 rounded-full"
                     />
                   ) : (
                     <div
-                      className={`flex h-9 w-9 items-center justify-center rounded-full border text-xs font-extrabold ${avatarTones[i % avatarTones.length]}`}
+                      className="flex h-9 w-9 items-center justify-center rounded-full bg-raised text-xs font-extrabold text-slate-300"
                     >
                       {initials(r.name)}
                     </div>
@@ -392,8 +258,9 @@ export default function Reviews({ reviewsApi, googleApi, isAdmin }) {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label="View on Google"
+                      className="p-2"
                     >
-                      <GoogleBadge />
+                      <FontAwesomeIcon icon={faGoogle} className="text-base text-slate-300 hover:text-white" />
                     </a>
                   )}
                   {isAdmin && r.source === "site" && (
@@ -421,7 +288,7 @@ export default function Reviews({ reviewsApi, googleApi, isAdmin }) {
               onClick={() =>
                 setVisibleReviewCount((current) => current + REVIEWS_PER_BATCH)
               }
-              className="rounded-xl border border-white/10 bg-card px-5 py-3 text-sm font-bold text-slate-200 transition-colors hover:border-brand-400 hover:text-white"
+              className="rounded-xl bg-card px-5 py-3 text-sm font-bold text-slate-200 transition-colors hover:bg-raised hover:text-white"
             >
               View more reviews
             </button>
@@ -435,16 +302,13 @@ export default function Reviews({ reviewsApi, googleApi, isAdmin }) {
             id="review-cta"
             className="mt-10 flex flex-col items-center gap-3 text-center"
           >
-            <p className="text-sm font-semibold text-slate-300">
-              Worked with Angel? Share your experience.
-            </p>
             {google.enabled && google.writeReviewUrl ? (
               <>
                 <a
                   href={google.writeReviewUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border border-brand-400/30 bg-brand-600 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-brand-600/30 transition-all hover:bg-brand-500"
+                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-600 px-6 py-3.5 text-sm font-bold text-white transition-colors hover:bg-brand-500"
                 >
                   <FontAwesomeIcon icon={faGoogle} aria-hidden="true" />
                   Leave a Google review
@@ -472,10 +336,7 @@ export default function Reviews({ reviewsApi, googleApi, isAdmin }) {
                 aria-controls="review-form"
                 className="inline-flex items-center gap-2 py-3 text-sm font-semibold text-slate-400 underline-offset-4 transition-colors hover:text-white hover:underline"
               >
-                <FontAwesomeIcon
-                  icon={faPenToSquare}
-                  className="text-accent-400"
-                />
+                <FontAwesomeIcon icon={faPenToSquare} />
                 Leave a review
               </button>
             )}
@@ -485,14 +346,11 @@ export default function Reviews({ reviewsApi, googleApi, isAdmin }) {
         <div
           id="review-form"
           hidden={!showForm}
-          className="mx-auto mt-14 max-w-2xl scroll-mt-24 rounded-3xl border border-white/[0.08] bg-card p-6 shadow-2xl sm:p-8"
+          className="mx-auto mt-14 max-w-2xl scroll-mt-24 rounded-3xl bg-card p-6 sm:p-8"
         >
-          <h3 className="mb-1 text-center font-display text-xl font-bold text-white">
+          <h3 className="mb-4 text-center font-display text-xl font-bold text-white">
             Leave a Review
           </h3>
-          <p className="mb-2 text-center text-xs text-slate-400">
-            Helps your neighbors find honest, reliable plumbing.
-          </p>
           {google.enabled && google.writeReviewUrl && (
             <p className="mb-6 text-center text-xs">
               <a
@@ -567,7 +425,7 @@ export default function Reviews({ reviewsApi, googleApi, isAdmin }) {
             <button
               type="submit"
               disabled={status === "loading"}
-              className="w-full rounded-xl border border-brand-400/30 bg-brand-600 py-3 text-sm font-bold text-white shadow-lg shadow-brand-600/30 transition-all hover:bg-brand-500 disabled:opacity-60"
+              className="w-full rounded-xl bg-brand-600 py-3 text-sm font-bold text-white transition-colors hover:bg-brand-500 disabled:opacity-60"
             >
               {status === "loading" ? "Submitting…" : "Submit Review"}
             </button>

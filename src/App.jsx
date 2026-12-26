@@ -11,12 +11,12 @@ import { useAuth } from "./hooks/useAuth";
 import { useGoogleReviews } from "./hooks/useGoogleReviews";
 
 export default function App() {
-  // Loaded once here so the header badge, hero rating and review list all share the same data
+  // Loaded once here so the hero rating and review list all share the same data
   const reviewsApi = useReviews();
   const auth = useAuth();
   const googleApi = useGoogleReviews();
 
-  // Rating shown in the header and hero: Google's when Angel has Google reviews,
+  // Rating shown in the hero: Google's when Angel has Google reviews,
   // otherwise the website's own reviews
   const hasGoogle = googleApi.enabled && googleApi.count > 0 && googleApi.rating != null;
   const rating = hasGoogle
@@ -25,7 +25,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen bg-night font-sans text-slate-300 antialiased selection:bg-brand-500 selection:text-white">
-      <Header average={rating.average} />
+      <Header />
       <main>
         <Hero average={rating.average} count={rating.count} source={rating.source} />
         <About />

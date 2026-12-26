@@ -25,10 +25,7 @@ const googleReview = (name, comment = `${name}'s Google review`) => ({
 function reviewsApi(reviews = []) {
   return {
     reviews,
-    filtered: reviews,
     loading: false,
-    filter: 0,
-    setFilter: vi.fn(),
     average: reviews.length ? "5.0" : null,
     count: reviews.length,
     addReview: vi.fn(),
@@ -179,7 +176,7 @@ describe("leaving a review", () => {
   });
 });
 
-describe("ratings box", () => {
+describe("rating summary", () => {
   test("shows Google's own rating and count, separate from the website's", () => {
     const site = reviewsApi([siteReview("Nick Castro"), siteReview("Ann Lee")]); // site average 5.0
     const google = { ...googleApi([googleReview("Lia Romero")]), rating: 4.8, count: 12 };
@@ -189,7 +186,5 @@ describe("ratings box", () => {
     expect(googleTile).toHaveTextContent("4.8");
     expect(googleTile).toHaveAttribute("href", google.mapsUrl);
     expect(screen.getByText("2 on our site").parentElement).toHaveTextContent("5.0");
-    // the total adds both sources; Google's count comes from Google, not the 5 reviews it sends
-    expect(screen.getByText(/14 customer reviews on Google and our site/)).toBeInTheDocument();
   });
 });

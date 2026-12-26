@@ -8,7 +8,7 @@ import Footer from "./Footer";
 import { business } from "../lib/business";
 
 const sections = {
-  Header: <Header average="5.0" />,
+  Header: <Header />,
   Hero: <Hero average="5.0" count={4} />,
   Services: <Services />,
   Contact: <Contact />,

@@ -6,7 +6,7 @@ import Header from "./Header";
 function renderWithPage() {
   render(
     <>
-      <Header average="5.0" />
+      <Header />
       <main>
         <p>Page content below the header</p>
       </main>

@@ -1,11 +1,10 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { loadFirestore } from "../lib/firebase";
 
 // Same Firestore "reviews" collection as the old site, so every existing review carries over.
 export function useReviews() {
   const [reviews, setReviews] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [filter, setFilter] = useState(0); // 0 = all
 
   useEffect(() => {
     (async () => {
@@ -18,11 +17,6 @@ export function useReviews() {
       }
     })();
   }, []);
-
-  const filtered = useMemo(
-    () => (filter === 0 ? reviews : reviews.filter((r) => r.rating === filter)),
-    [reviews, filter]
-  );
 
   const average = reviews.length
     ? (reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length).toFixed(1)
@@ -47,5 +41,5 @@ export function useReviews() {
     setReviews((prev) => prev.filter((r) => r.id !== id));
   };
 
-  return { reviews, filtered, loading, filter, setFilter, average, count: reviews.length, addReview, deleteReview };
+  return { reviews, loading, average, count: reviews.length, addReview, deleteReview };
 }
