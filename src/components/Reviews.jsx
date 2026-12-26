@@ -175,17 +175,19 @@ export default function Reviews({ reviewsApi, googleApi, isAdmin }) {
                 href={google.mapsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 underline underline-offset-4 transition-colors hover:text-white"
+                className="flex items-center gap-2 transition-colors hover:text-white"
               >
                 <span className="font-display text-2xl font-extrabold text-white">
                   {google.rating?.toFixed(1)}
                 </span>
-                <span>{google.count} on Google</span>
+                <Stars rating={Math.round(google.rating)} className="text-sm" />
+                <span className="underline underline-offset-4">{google.count} on Google</span>
               </a>
             )}
             {count > 0 && (
               <div className="flex items-center gap-2">
                 <span className="font-display text-2xl font-extrabold text-white">{average}</span>
+                <Stars rating={Math.round(average)} className="text-sm" />
                 <span>{count} on our site</span>
               </div>
             )}
