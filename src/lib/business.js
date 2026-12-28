@@ -20,7 +20,7 @@ export const business = {
   serviceArea: "Los Angeles & San Gabriel Valley",
   serviceAreaShort: "LA & SGV",
   payments: ["Credit cards", "Zelle", "Checks"],
-  badges: ["Licensed & Insured", "24/7 Emergency", "Free Quotes"],
+  badges: ["Licensed & Insured", "24/7 Emergency"],
   // Same cities as Angel's Google Business Profile service area
   cities: [
     "Covina",
