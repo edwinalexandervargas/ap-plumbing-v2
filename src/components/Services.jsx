@@ -85,64 +85,98 @@ function Chevron({ open }) {
   );
 }
 
-// Where the popup starts and ends: centered on its card and about as wide
+const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// The popup trimmed to its card's size and place. Nothing is scaled, so text and photos never stretch.
 function atCard(popup, card) {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return { opacity: 0 }; // fade only
   const from = card.getBoundingClientRect();
   const screen = popup.parentElement.getBoundingClientRect();
-  const x = from.left + from.width / 2 - (screen.left + screen.width / 2);
+  // A card wider than the popup lines up on the left, so the icon stays over the icon
+  const x = from.left + Math.min(from.width, popup.offsetWidth) / 2 - (screen.left + screen.width / 2);
   const y = from.top + from.height / 2 - (screen.top + screen.height / 2);
-  const scale = Math.min(from.width / popup.offsetWidth, 0.85);
-  return { opacity: 0, transform: `translate(${x}px, ${y}px) scale(${scale})` };
+  const trimX = Math.max(0, (popup.offsetWidth - from.width) / 2);
+  const trimY = Math.max(0, (popup.offsetHeight - from.height) / 2);
+  return { transform: `translate(${x}px, ${y}px)`, clipPath: `inset(${trimY}px ${trimX}px round 1rem)` };
 }
 
-// Desktop only: the details popup. It grows out of the clicked card and shrinks back into it.
+// Loads a service's first picture on hover, so it's ready when the popup opens
+function preload(service) {
+  const item = serviceMedia[service.title]?.[0];
+  if (!item) return;
+  const img = new Image();
+  if (item.small) {
+    img.sizes = "400px";
+    img.srcset = `${item.small} 600w, ${item.src} 900w`;
+  }
+  img.src = item.poster ?? item.src;
+}
+
+// Desktop only: the details popup. The clicked card expands into it, and it folds back into the card.
 function DetailsPopup({ service, card, onClose }) {
   const backdrop = useRef(null);
   const popup = useRef(null);
+  const content = useRef(null);
   const closing = useRef(false);
   const hasMedia = Boolean(serviceMedia[service.title]);
 
   useLayoutEffect(() => {
     if (!popup.current.animate) return; // jsdom (tests) has no animations
-    const timing = { duration: 380, easing: "cubic-bezier(0.32, 0.72, 0.2, 1)" };
+    const fadeIn = [{ opacity: 0 }, { opacity: 1 }];
     const running = [
-      backdrop.current.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "ease-out" }),
-      popup.current.animate([atCard(popup.current, card), { opacity: 1, offset: 0.5 }, { opacity: 1, transform: "none" }], timing),
+      backdrop.current.animate(fadeIn, { duration: 320, easing: "ease-out" }),
+      popup.current.animate(fadeIn, { duration: calm() ? 200 : 90, easing: "ease-out" }),
     ];
+    if (!calm()) {
+      running.push(
+        popup.current.animate(
+          [atCard(popup.current, card), { transform: "translate(0px, 0px)", clipPath: "inset(0px 0px round 1.5rem)" }],
+          { duration: 460, easing: "cubic-bezier(0.35, 0.1, 0.1, 1)" },
+        ),
+        content.current.animate(fadeIn, { duration: 260, delay: 100, easing: "ease-out", fill: "backwards" }),
+      );
+    }
     return () => running.forEach((a) => a.cancel());
   }, [card]);
 
-  // Animates from wherever the popup is now, so closing halfway through opening doesn't jump
-  const close = () => {
+  // Animates from wherever the popup is now, so closing halfway through opening doesn't jump.
+  // toCard: false just fades, for the quote link, because the page scrolls away from the card.
+  const close = (toCard = true) => {
     if (closing.current) return;
     if (!popup.current.animate) return onClose();
     closing.current = true;
-    const timing = { duration: 220, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" };
+    const fold = toCard && !calm();
+    const timing = { duration: fold ? 300 : 200, easing: "cubic-bezier(0.4, 0, 0.2, 1)", fill: "forwards" };
     backdrop.current.animate({ opacity: 0 }, timing);
-    popup.current.animate(atCard(popup.current, card), timing).onfinish = onClose;
+    if (fold) {
+      content.current.animate({ opacity: 0 }, { duration: 200, easing: "ease-in-out", fill: "forwards" });
+      popup.current.animate(atCard(popup.current, card), timing);
+    }
+    // Folding: stays solid until it reaches the card, then clears to show the card's own text
+    popup.current.animate({ opacity: 0 }, fold ? { duration: 110, delay: 210, fill: "forwards" } : timing).onfinish = onClose;
   };
 
   return (
-    <div onClick={close} className="fixed inset-0 z-50 flex items-center justify-center p-4">
-      <div ref={backdrop} className="absolute inset-0 bg-black/85 backdrop-blur-md" />
-      <div ref={popup} onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={service.title} className={`relative max-h-full w-full overflow-y-auto rounded-3xl border border-white/10 bg-card p-7 text-slate-200 shadow-2xl sm:p-8 ${hasMedia ? "max-w-4xl" : "max-w-lg"}`}>
-        <button onClick={close} aria-label="Close details" className="absolute top-5 right-5 flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-sm text-slate-400 hover:text-white">
-          <FontAwesomeIcon icon={faXmark} />
-        </button>
-        <div className={hasMedia ? "grid grid-cols-2 items-center gap-8" : ""}>
-          {hasMedia && <ServiceMedia title={service.title} popup />}
-          <div>
-            <div className="mb-5"><IconTile service={service} size="h-16 w-16 text-3xl" /></div>
-            <h3 className="mb-2 pr-12 font-display text-2xl font-extrabold text-white">{service.title}</h3>
-            <p className="mb-6 text-sm leading-relaxed text-slate-300">{service.description}</p>
-            <div className={`flex flex-col gap-3 ${hasMedia ? "lg:flex-row" : "sm:flex-row"}`}>
-              <a href={business.phoneHref} className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-3.5 text-sm font-bold text-white hover:bg-brand-500">
-                <FontAwesomeIcon icon={faPhone} /> Call Angel
-              </a>
-              <a href="#contact" onClick={close} className="flex-1 rounded-xl border border-white/10 bg-slate-800 px-4 py-3.5 text-center text-sm font-bold text-white hover:bg-slate-700">
-                Get a Free Quote
-              </a>
+    <div onClick={() => close()} className="fixed inset-0 z-50 flex items-center justify-center p-4">
+      <div ref={backdrop} className="absolute inset-0 bg-black/85" />
+      <div ref={popup} onClick={(e) => e.stopPropagation()} role="dialog" aria-modal="true" aria-label={service.title} className={`relative max-h-full w-full overflow-y-auto rounded-3xl will-change-transform border border-white/10 bg-card p-7 text-slate-200 sm:p-8 ${hasMedia ? "max-w-4xl" : "max-w-lg"}`}>
+        <div ref={content}>
+          <button onClick={() => close()} aria-label="Close details" className="absolute top-5 right-5 flex h-9 w-9 items-center justify-center rounded-full border border-white/10 bg-white/5 text-sm text-slate-400 hover:text-white">
+            <FontAwesomeIcon icon={faXmark} />
+          </button>
+          <div className={hasMedia ? "grid grid-cols-2 items-center gap-8" : ""}>
+            {hasMedia && <ServiceMedia title={service.title} popup />}
+            <div>
+              <div className="mb-5"><IconTile service={service} size="h-16 w-16 text-3xl" /></div>
+              <h3 className="mb-2 pr-12 font-display text-2xl font-extrabold text-white">{service.title}</h3>
+              <p className="mb-6 text-sm leading-relaxed text-slate-300">{service.description}</p>
+              <div className={`flex flex-col gap-3 ${hasMedia ? "lg:flex-row" : "sm:flex-row"}`}>
+                <a href={business.phoneHref} className="flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand-600 px-4 py-3.5 text-sm font-bold text-white hover:bg-brand-500">
+                  <FontAwesomeIcon icon={faPhone} /> Call Angel
+                </a>
+                <a href="#contact" onClick={() => close(false)} className="flex-1 rounded-xl border border-white/10 bg-slate-800 px-4 py-3.5 text-center text-sm font-bold text-white hover:bg-slate-700">
+                  Get a Free Quote
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -180,6 +214,7 @@ export default function Services() {
           {services.map((s) => (
             <div
               key={s.title}
+              onPointerEnter={() => isDesktop && preload(s)}
               className={`group flex scroll-mt-24 flex-col rounded-2xl bg-card transition-colors hover:bg-raised ${
                 s.featured ? "md:col-span-2 lg:col-span-3 2xl:col-span-2" : ""
               }`}

@@ -56,6 +56,7 @@ function Gallery({ items, active }) {
     setCurrent(i);
     const el = track.current;
     el.scrollLeft = i * el.clientWidth;
+    el.animate?.([{ opacity: 0.2 }, { opacity: 1 }], { duration: 280, easing: "ease-out" }); // soft change, not a hard cut
   };
   const onScroll = ({ currentTarget: el }) => {
     if (el.clientWidth) setCurrent(Math.round(el.scrollLeft / el.clientWidth));
