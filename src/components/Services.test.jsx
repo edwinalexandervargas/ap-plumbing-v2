@@ -68,7 +68,7 @@ describe("service photos", () => {
     expect(screen.getByAltText(/Noritz/)).toBeInTheDocument();
   });
 
-  it("shows the drain repair before and after together in the desktop popup", async () => {
+  it("labels the drain repair before and after in the desktop popup", async () => {
     asDesktop();
     render(<Services />);
     await userEvent.click(rowButton("Drain Repairs"));
@@ -77,6 +77,15 @@ describe("service photos", () => {
     expect(popup.getByText("Before")).toBeInTheDocument();
     expect(popup.getByText("After")).toBeInTheDocument();
     expect(popup.getAllByRole("img", { name: /pipe/ })).toHaveLength(2);
+  });
+
+  it("closes the desktop popup from the X", async () => {
+    asDesktop();
+    render(<Services />);
+    await userEvent.click(rowButton("Water Heaters"));
+    await userEvent.click(screen.getByRole("button", { name: "Close details" }));
+
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
   it("still opens a service that has no photos", async () => {

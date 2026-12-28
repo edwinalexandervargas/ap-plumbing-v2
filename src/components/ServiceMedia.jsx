@@ -12,12 +12,12 @@ function Photo({ item, sizes }) {
       sizes={item.small ? sizes : undefined}
       alt={item.alt}
       decoding="async"
-      className="h-full w-full object-contain"
+      className="relative h-full w-full object-contain"
     />
   );
 }
 
-// Before/after jobs: both photos side by side
+// Before/after jobs on phones: both photos side by side
 function BeforeAfter({ items }) {
   return (
     <div className="grid grid-cols-2 gap-2">
@@ -70,17 +70,21 @@ function Gallery({ items, active }) {
 
   return (
     <div className="space-y-2">
-      {/* Same shape as the pictures (3:4, or 4:3 when wide), so nothing is cropped and no empty bars show.
+      {/* Phones: same shape as the pictures (3:4, or 4:3 when wide), so nothing is cropped and no empty bars show.
+          Desktop: always 3:4, so every popup matches; wide pictures get a blurred copy behind them.
           Short screens narrow the frame rather than squash it. */}
       <div
         ref={track}
         onScroll={onScroll}
         className={`review-scrollbar-hidden mx-auto flex w-full snap-x snap-mandatory overflow-x-auto overflow-y-hidden overscroll-x-contain rounded-xl border border-white/10 bg-night md:mx-0 ${
-          items[0].wide ? "aspect-[4/3] max-w-[calc(65svh*4/3)]" : "aspect-[3/4] max-w-[calc(65svh*3/4)]"
+          items[0].wide ? "aspect-[4/3] max-w-[calc(65svh*4/3)] md:aspect-[3/4] md:max-w-[calc(65svh*3/4)]" : "aspect-[3/4] max-w-[calc(65svh*3/4)]"
         }`}
       >
         {items.map((item, i) => (
-          <div key={item.alt} inert={i !== current} className="h-full w-full shrink-0 snap-center snap-always">
+          <div key={item.alt} inert={i !== current} className="relative h-full w-full shrink-0 snap-center snap-always overflow-hidden">
+            {items[0].wide && Math.abs(i - current) <= 1 && (
+              <img src={item.poster ?? item.src} alt="" className="absolute inset-0 hidden h-full w-full scale-125 object-cover opacity-50 blur-xl md:block" />
+            )}
             {/* Only this picture and its neighbors download */}
             {Math.abs(i - current) <= 1 &&
               (item.video ? (
@@ -93,16 +97,18 @@ function Gallery({ items, active }) {
                   muted
                   playsInline
                   preload="none"
-                  className="h-full w-full object-contain"
+                  className="relative h-full w-full object-contain"
                 />
               ) : (
                 <Photo item={item} sizes="(min-width: 768px) 400px, 80vw" />
               ))}
+            {item.label && <PictureLabel label={item.label} />}
           </div>
         ))}
       </div>
 
-      <p className="text-sm leading-snug text-slate-300">{items[current].caption}</p>
+      {/* Tablets: room for two lines, so a longer caption doesn't resize the popup */}
+      <p className="text-sm leading-snug text-slate-300 md:max-lg:min-h-[2lh]">{items[current].caption}</p>
 
       {items.length > 1 && (
         <>
@@ -142,8 +148,9 @@ function Gallery({ items, active }) {
 }
 
 // Job photos and clips inside a service's details. active: false while a phone row is closed
-export default function ServiceMedia({ title, active = true }) {
+// popup: the desktop popup, where every service uses the same gallery so the boxes match
+export default function ServiceMedia({ title, active = true, popup = false }) {
   const items = serviceMedia[title];
   if (!items) return null;
-  return items[0].label ? <BeforeAfter items={items} /> : <Gallery items={items} active={active} />;
+  return items[0].label && !popup ? <BeforeAfter items={items} /> : <Gallery items={items} active={active} />;
 }
