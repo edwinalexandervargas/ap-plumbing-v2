@@ -13,7 +13,7 @@ export default function Hero({ average, count, source = "site" }) {
             San Gabriel Valley
           </h1>
           <p className="text-base leading-relaxed text-slate-300 sm:text-xl">
-            {business.owner} fixes leaks, clogged drains, water heaters and gas lines.
+            The plumber your neighbor recommends.
           </p>
         </div>
 
