@@ -223,20 +223,11 @@ export default function Reviews({ reviewsApi, googleApi, isAdmin }) {
                   )}
                 </div>
                 <div className="flex items-center gap-3 pt-3">
-                  {r.photo ? (
-                    <img
-                      src={r.photo}
-                      alt=""
-                      referrerPolicy="no-referrer"
-                      className="h-9 w-9 rounded-full"
-                    />
-                  ) : (
-                    <div
-                      className="flex h-9 w-9 items-center justify-center rounded-full bg-raised text-xs font-extrabold text-slate-300"
-                    >
-                      {initials(r.name)}
-                    </div>
-                  )}
+                  <div
+                    className="flex h-9 w-9 items-center justify-center rounded-full bg-raised text-xs font-extrabold text-slate-300"
+                  >
+                    {initials(r.name)}
+                  </div>
                   <div className="flex-1">
                     {r.source === "google" && r.authorUrl ? (
                       <a

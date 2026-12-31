@@ -41,7 +41,6 @@ export default async function handler(req, res) {
       id: r.name,
       source: "google",
       name: r.authorAttribution?.displayName ?? "Google user",
-      photo: r.authorAttribution?.photoUri ?? null,
       authorUrl: r.authorAttribution?.uri ?? null,
       rating: r.rating,
       comment: r.text?.text ?? r.originalText?.text ?? "",
