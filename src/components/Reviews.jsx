@@ -194,13 +194,6 @@ export default function Reviews({ reviewsApi, googleApi, isAdmin }) {
           </div>
         )}
 
-        {/* Google requires a note on how its reviews are chosen and ordered */}
-        {google.reviews.length > 0 && (
-          <p className="-mt-6 mb-8 text-center text-xs text-slate-400">
-            Google reviews are picked by Google and shown newest first.
-          </p>
-        )}
-
         {loading ? (
           <p className="text-center text-slate-400">Loading reviews…</p>
         ) : combined.length === 0 ? (
