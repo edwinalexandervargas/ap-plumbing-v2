@@ -15,7 +15,10 @@ const asDesktop = () =>
 const rowButton = (title) =>
   screen.getByRole("heading", { level: 3, name: title }).closest("button");
 
-afterEach(() => vi.unstubAllGlobals());
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
 
 describe("service photos", () => {
   it("only uses service titles that exist", () => {
@@ -88,7 +91,19 @@ describe("service photos", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
   });
 
+  it("shows the gas photo and clips", async () => {
+    asDesktop();
+    render(<Services />);
+    await userEvent.click(rowButton("Gas Repairs"));
+
+    const popup = within(screen.getByRole("dialog", { name: "Gas Repairs" }));
+    expect(popup.getByAltText(/Row of gas meters/)).toBeInTheDocument();
+    expect(popup.getAllByRole("button", { name: /^Show video/ })).toHaveLength(4);
+  });
+
   it("still opens a service that has no photos", async () => {
+    // Every service has photos today, so empty one for this test
+    vi.spyOn(serviceMedia, "Gas Repairs", "get").mockReturnValue(undefined);
     asDesktop();
     render(<Services />);
     await userEvent.click(rowButton("Gas Repairs"));

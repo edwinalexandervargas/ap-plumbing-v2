@@ -17,6 +17,16 @@ import fixtureSmartToilet from "../assets/services/fixture-smart-toilet.mp4";
 import fixtureSmartToiletPoster from "../assets/services/fixture-smart-toilet-poster.webp";
 import fixtureToilet from "../assets/services/fixture-toilet.webp";
 import fixtureToilet600 from "../assets/services/fixture-toilet-600.webp";
+import gasLeakTest from "../assets/services/gas-leak-test.mp4";
+import gasLeakTestPoster from "../assets/services/gas-leak-test-poster.webp";
+import gasLine from "../assets/services/gas-line.mp4";
+import gasLinePoster from "../assets/services/gas-line-poster.webp";
+import gasMeters from "../assets/services/gas-meters.webp";
+import gasMeters600 from "../assets/services/gas-meters-600.webp";
+import gasShutoff from "../assets/services/gas-shutoff.mp4";
+import gasShutoffPoster from "../assets/services/gas-shutoff-poster.webp";
+import gasTape from "../assets/services/gas-tape.mp4";
+import gasTapePoster from "../assets/services/gas-tape-poster.webp";
 import heaterNoritz from "../assets/services/heater-noritz.webp";
 import heaterNoritz600 from "../assets/services/heater-noritz-600.webp";
 import heaterTank from "../assets/services/heater-tank.webp";
@@ -60,6 +70,13 @@ export const serviceMedia = {
   "Drain Repairs": [
     { src: drainBefore, small: drainBefore600, label: "Before", alt: "Rusted cast iron drain pipe with a hole in it", caption: "Old drain pipe, rusted through" },
     { src: drainAfter, small: drainAfter600, label: "After", alt: "New black drain pipe in an open wall and floor", caption: "New drain line in, with the wall still open" },
+  ],
+  "Gas Repairs": [
+    { src: gasMeters, small: gasMeters600, alt: "Row of gas meters with red earthquake shut-off valves on an outside wall", caption: "Gas meters with earthquake shut-off valves" },
+    { video: gasLine, poster: gasLinePoster, alt: "New yellow gas line running through a trench in a lawn", caption: "New underground gas line" },
+    { video: gasTape, poster: gasTapePoster, alt: "Caution tape reading buried gas line below, laid in a trench", caption: "Warning tape laid over the buried gas line" },
+    { video: gasLeakTest, poster: gasLeakTestPoster, alt: "Pressure gauge on a gas pipe, then bubbles forming at a leak", caption: "Pressure test, with bubbles showing the leak" },
+    { video: gasShutoff, poster: gasShutoffPoster, alt: "Close view of a red Little Firefighter earthquake gas shut-off valve", caption: "Earthquake shut-off valve on a gas meter" },
   ],
 };
 
