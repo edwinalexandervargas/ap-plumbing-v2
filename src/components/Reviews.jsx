@@ -76,7 +76,7 @@ export default function Reviews({ reviewsApi, googleApi, isAdmin }) {
     }, 0);
   };
 
-  // Google reviews lead, then the website's; each list keeps its own order
+  // Google reviews lead, then the website's; each list arrives in its own order
   const combined = [...google.reviews, ...reviews.map((r) => ({ ...r, source: "site" }))];
   const visibleReviews = combined.slice(0, visibleReviewCount);
 
@@ -192,6 +192,13 @@ export default function Reviews({ reviewsApi, googleApi, isAdmin }) {
               </div>
             )}
           </div>
+        )}
+
+        {/* Google requires a note on how its reviews are chosen and ordered */}
+        {google.reviews.length > 0 && (
+          <p className="-mt-6 mb-8 text-center text-xs text-slate-400">
+            Google reviews are picked by Google and shown newest first.
+          </p>
         )}
 
         {loading ? (

@@ -74,6 +74,20 @@ describe("/api/google-reviews", () => {
     expect(res.headers["Cache-Control"]).toContain("s-maxage=21600");
   });
 
+  test("puts the newest review first and undated ones last", async () => {
+    const reviews = [
+      { name: "old", rating: 5, publishTime: "2025-03-01T10:00:00Z" },
+      { name: "undated", rating: 5 },
+      { name: "new", rating: 5, publishTime: "2026-12-20T10:00:00.123456789Z" },
+    ];
+    vi.stubGlobal("fetch", googleSays(200, { rating: 5, userRatingCount: 3, reviews }));
+
+    const res = fakeRes();
+    await handler({}, res);
+
+    expect(res.body.reviews.map((r) => r.id)).toEqual(["new", "old", "undated"]);
+  });
+
   test("a review with no text and no author still comes through safely", async () => {
     vi.stubGlobal("fetch", googleSays(200, { rating: 5, userRatingCount: 1, reviews: [{ name: "r1", rating: 5 }] }));
 

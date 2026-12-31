@@ -49,6 +49,8 @@ export default async function handler(req, res) {
       relativeDate: r.relativePublishTimeDescription ?? "",
       url: r.googleMapsUri ?? place.googleMapsUri ?? null,
     }));
+    // Google picks which reviews to send (5 at most, by relevance); show the newest of those first
+    reviews.sort((a, b) => (Date.parse(b.date) || 0) - (Date.parse(a.date) || 0));
 
     // Vercel's CDN caches this response, so Google is only called every few hours
     res.setHeader(
